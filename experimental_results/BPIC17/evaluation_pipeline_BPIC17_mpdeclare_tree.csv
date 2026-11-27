@@ -1,0 +1,14 @@
+dataset,constraint,description,variant,rules,predicates,distinct_predicates,attributes,size,total_cases,base_cases,activated,satisfied,violated,support,coverage,reduction
+event_log_BPIC17_offer,C1,AtLeastOne({O_Create Offer}),none,0,0,0,0,,31509,31509,31509,31509,0,1.0,1.0,
+event_log_BPIC17_offer,C2,"End({O_Refused, O_Cancelled, O_Accepted, O_Sent (mail and online)})",none,0,0,0,0,,31509,31509,31509,31464,45,0.9985718366181091,1.0,
+event_log_BPIC17_offer,C3,"AlternatePrecedence({O_Created, O_Sent (mail and online)}, {O_Sent (mail and online)})",none,0,0,0,0,,31509,31050,31050,31050,0,1.0,0.9854327335047129,
+event_log_BPIC17_offer,C4,"AlternatePrecedence({O_Returned}, {O_Accepted})",none,0,0,0,0,,31509,17228,17228,17228,0,1.0,0.5467644165159161,
+event_log_BPIC17_offer,C5,"AlternatePrecedence({O_Accepted, O_Sent (mail and online), O_Cancelled}, {O_Cancelled})",none,0,0,0,0,,31509,15682,15682,14919,763,0.9513454916464736,0.4976990701069536,
+event_log_BPIC17_offer,C5,"AlternatePrecedence({O_Accepted, O_Sent (mail and online), O_Cancelled}, {O_Cancelled})",activation_conditions,42,184,83,8,317.0,31509,15682,10982,10619,363,0.9669459114915316,0.3485353391094608,
+event_log_BPIC17_offer,C5,"AlternatePrecedence({O_Accepted, O_Sent (mail and online), O_Cancelled}, {O_Cancelled})",activation_conditions_mpdeclare,2,2,2,1,7.0,31509,15682,15682,14919,763,0.9513454916464736,0.4976990701069536,0.9779179810725552
+event_log_BPIC17_offer,C5,"AlternatePrecedence({O_Accepted, O_Sent (mail and online), O_Cancelled}, {O_Cancelled})",activation_conditions_mpdeclare_unpruned,885,9477,1361,8,11731.0,31509,15682,14951,14652,299,0.9800013377031637,0.47449934939223715,-36.00630914826498
+event_log_BPIC17_offer,C6,"AlternatePrecedence({O_Accepted, O_Cancelled, O_Sent (mail and online), O_Refused}, {O_Refused})",none,0,0,0,0,,31509,3720,3720,3675,45,0.9879032258064516,0.11806150623631344,
+event_log_BPIC17_offer,C7,"AlternatePrecedence({O_Create Offer}, {O_Created})",none,0,0,0,0,,31509,31509,31509,31509,0,1.0,1.0,
+event_log_BPIC17_offer,C8,"AlternatePrecedence({O_Sent (mail and online), O_Returned}, {O_Returned})",none,0,0,0,0,,31509,21768,21768,21540,228,0.9895259095920618,0.6908502332666857,
+event_log_BPIC17_offer,C8,"AlternatePrecedence({O_Sent (mail and online), O_Returned}, {O_Returned})",activation_conditions_mpdeclare,2,2,2,1,7.0,31509,21768,21768,21540,228,0.9895259095920618,0.6908502332666857,
+event_log_BPIC17_offer,C8,"AlternatePrecedence({O_Sent (mail and online), O_Returned}, {O_Returned})",activation_conditions_mpdeclare_unpruned,246,1995,491,8,2740.0,31509,21768,21474,21435,39,0.9981838502374966,0.681519565838332,

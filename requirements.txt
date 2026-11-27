@@ -1,2 +1,5 @@
 pm4py
 pandas
+numpy
+graphviz
+scikit-learn

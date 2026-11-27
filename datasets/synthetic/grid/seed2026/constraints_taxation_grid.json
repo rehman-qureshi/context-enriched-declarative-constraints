@@ -1,0 +1,34 @@
+{
+  "constraints": [
+    {
+      "id": "C1",
+      "template": "AlternateResponse",
+      "type": "Binary",
+      "source": [
+        "Receive Goods"
+      ],
+      "target": [
+        "Add Tariff"
+      ]
+    },
+    {
+      "id": "C2",
+      "template": "AlternateResponse",
+      "type": "Binary",
+      "source": [
+        "Conduct Risk Assessment"
+      ],
+      "target": [
+        "Inspect Goods"
+      ]
+    }
+  ],
+  "irrelevant_columns": [
+    "concept:name",
+    "time:timestamp",
+    "org:resource",
+    "org:role",
+    "case:concept:name"
+  ],
+  "discrete_numeric_columns": []
+}

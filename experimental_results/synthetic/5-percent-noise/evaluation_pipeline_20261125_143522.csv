@@ -1,0 +1,7 @@
+dataset,constraint,description,variant,rules,predicates,distinct_predicates,attributes,size,total_cases,base_cases,activated,satisfied,violated,support,coverage,reduction
+event_log_taxation_noise05,C1,"AlternateResponse({Receive Goods}, {Add Tariff})",none,0,0,0,0,,1000,1000,1000,500,500,0.5,1.0,
+event_log_taxation_noise05,C1,"AlternateResponse({Receive Goods}, {Add Tariff})",activation_conditions,82,269,42,5,398.0,1000,1000,498,477,21,0.9578313253012049,0.498,
+event_log_taxation_noise05,C1,"AlternateResponse({Receive Goods}, {Add Tariff})",activation_conditions_reduced,28,90,45,4,167.0,1000,1000,500,476,24,0.952,0.5,0.5804020100502513
+event_log_taxation_noise05,C2,"AlternateResponse({Conduct Risk Assessment}, {Inspect Goods})",none,0,0,0,0,,1000,1000,1000,500,500,0.5,1.0,
+event_log_taxation_noise05,C2,"AlternateResponse({Conduct Risk Assessment}, {Inspect Goods})",activation_conditions,86,268,46,6,406.0,1000,1000,483,472,11,0.9772256728778468,0.483,
+event_log_taxation_noise05,C2,"AlternateResponse({Conduct Risk Assessment}, {Inspect Goods})",activation_conditions_reduced,51,140,32,4,227.0,1000,1000,500,475,25,0.95,0.5,0.4408866995073891

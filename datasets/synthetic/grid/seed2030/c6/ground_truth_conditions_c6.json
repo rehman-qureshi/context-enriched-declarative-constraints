@@ -1,0 +1,114 @@
+{
+  "description": "Planted activation conditions of the synthetic taxation logs with complexity 6 (distinct predicates per constraint). A constraint is activated if at least one rule holds; a rule holds if all of its predicates hold.",
+  "constraints": {
+    "C1": {
+      "rules": {
+        "T1": [
+          {
+            "attribute": "case:ItemName",
+            "operator": "in",
+            "value": [
+              "alcohol",
+              "tobacco",
+              "perfume",
+              "wine",
+              "cigarettes"
+            ]
+          },
+          {
+            "attribute": "case:Origin",
+            "operator": "==",
+            "value": "Non-EU"
+          }
+        ],
+        "T2": [
+          {
+            "attribute": "case:ItemValue",
+            "operator": ">",
+            "value": 150
+          },
+          {
+            "attribute": "case:Origin",
+            "operator": "==",
+            "value": "Non-EU"
+          },
+          {
+            "attribute": "case:PreferenceClaimed",
+            "operator": "==",
+            "value": "no"
+          }
+        ],
+        "T3": [
+          {
+            "attribute": "case:ItemType",
+            "operator": "==",
+            "value": "electronics"
+          },
+          {
+            "attribute": "case:Origin",
+            "operator": "==",
+            "value": "Non-EU"
+          },
+          {
+            "attribute": "case:ImporterType",
+            "operator": "==",
+            "value": "business"
+          }
+        ]
+      }
+    },
+    "C2": {
+      "rules": {
+        "I1a": [
+          {
+            "attribute": "case:RiskLevel",
+            "operator": "==",
+            "value": "high"
+          }
+        ],
+        "I1b": [
+          {
+            "attribute": "case:RiskLevel",
+            "operator": "==",
+            "value": "medium"
+          },
+          {
+            "attribute": "case:AEOCertified",
+            "operator": "==",
+            "value": "no"
+          }
+        ],
+        "I2": [
+          {
+            "attribute": "case:ItemName",
+            "operator": "in",
+            "value": [
+              "alcohol",
+              "tobacco",
+              "perfume",
+              "wine",
+              "cigarettes"
+            ]
+          },
+          {
+            "attribute": "case:Origin",
+            "operator": "==",
+            "value": "Non-EU"
+          }
+        ],
+        "I3": [
+          {
+            "attribute": "case:ItemType",
+            "operator": "==",
+            "value": "textile"
+          },
+          {
+            "attribute": "case:Origin",
+            "operator": "==",
+            "value": "Non-EU"
+          }
+        ]
+      }
+    }
+  }
+}

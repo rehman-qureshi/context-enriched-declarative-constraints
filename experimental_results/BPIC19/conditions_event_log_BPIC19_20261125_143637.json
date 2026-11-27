@@ -1,0 +1,429 @@
+{
+  "constraints": [
+    {
+      "id": "C1",
+      "template": "AtMostOne",
+      "type": "Unary",
+      "activity": [
+        "Create Purchase Order Item",
+        "Create Purchase Requisition Item"
+      ]
+    },
+    {
+      "id": "C2",
+      "template": "End",
+      "type": "Unary",
+      "activity": [
+        "Clear Invoice"
+      ],
+      "activation_conditions": [
+        "Cumulative net worth (EUR) > 0 AND case:Item <= 440 AND case:Item Type == 'Standard'",
+        "Cumulative net worth (EUR) > 0 AND case:Item <= 440 AND case:Item Type == 'Third-party' AND case:Sub spend area text == 'Trading products (old structure)' AND case:Spend area text == 'Trading & End Products' AND case:Spend classification text == 'PR'",
+        "Cumulative net worth (EUR) > 0 AND case:Item <= 440 AND case:Item Type == 'Third-party' AND case:Sub spend area text == 'Products for Resale' AND case:Spend area text == 'Sales' AND case:Spend classification text == 'NPR'",
+        "Cumulative net worth (EUR) > 0 AND case:Item <= 440 AND case:Item Type == 'Third-party' AND case:Sub spend area text == 'Business Gifts & Promotional Items' AND case:Spend area text == 'Sales' AND case:Spend classification text == 'NPR'",
+        "Cumulative net worth (EUR) > 0 AND case:Item <= 440 AND case:Item Type == 'Third-party' AND case:Sub spend area text == 'Laboratory Supplies & Services' AND case:Spend area text == 'CAPEX & SOCS' AND case:Spend classification text == 'NPR'",
+        "Cumulative net worth (EUR) > 0 AND case:Item > 440 AND case:Item Type == 'Third-party' AND case:Spend area text == 'CAPEX & SOCS' AND case:Sub spend area text == 'Laboratory Supplies & Services' AND case:Spend classification text == 'NPR'",
+        "Cumulative net worth (EUR) > 0 AND case:Item > 440 AND case:Item Type == 'Third-party' AND case:Spend area text == 'Sales'"
+      ],
+      "activation_conditions_reduced": [
+        "Cumulative net worth (EUR) > 0 AND case:Item <= 440 AND case:Item Type == 'Standard'",
+        "Cumulative net worth (EUR) > 0 AND case:Item <= 440 AND case:Item Type == 'Third-party' AND case:Sub spend area text == 'Trading products (old structure)' AND case:Spend area text == 'Trading & End Products' AND case:Spend classification text == 'PR'",
+        "Cumulative net worth (EUR) > 0 AND case:Item <= 440 AND case:Item Type == 'Third-party' AND case:Sub spend area text == 'Products for Resale' AND case:Spend area text == 'Sales' AND case:Spend classification text == 'NPR'",
+        "Cumulative net worth (EUR) > 0 AND case:Item <= 440 AND case:Item Type == 'Third-party' AND case:Sub spend area text == 'Business Gifts & Promotional Items' AND case:Spend area text == 'Sales' AND case:Spend classification text == 'NPR'",
+        "Cumulative net worth (EUR) > 0 AND case:Item <= 440 AND case:Item Type == 'Third-party' AND case:Sub spend area text == 'Laboratory Supplies & Services' AND case:Spend area text == 'CAPEX & SOCS' AND case:Spend classification text == 'NPR'",
+        "Cumulative net worth (EUR) > 0 AND case:Item > 440 AND case:Item Type == 'Third-party' AND case:Spend area text == 'CAPEX & SOCS' AND case:Sub spend area text == 'Laboratory Supplies & Services' AND case:Spend classification text == 'NPR'",
+        "Cumulative net worth (EUR) > 0 AND case:Item > 440 AND case:Item Type == 'Third-party' AND case:Spend area text == 'Sales'"
+      ],
+      "kept_attributes": [
+        "case:Sub spend area text",
+        "Cumulative net worth (EUR)",
+        "case:Item Type",
+        "case:Spend area text",
+        "case:Item",
+        "case:Spend classification text"
+      ],
+      "shapley_contributions": {
+        "case:Sub spend area text": 3.56,
+        "Cumulative net worth (EUR)": 1.06,
+        "case:Item Type": 0.88,
+        "case:Spend area text": 0.72,
+        "case:Item": 0.53,
+        "case:Spend classification text": 0.32
+      },
+      "support": 0.7874
+    },
+    {
+      "id": "C3",
+      "template": "AlternatePrecedence",
+      "type": "Binary",
+      "source": [
+        "Create Purchase Order Item"
+      ],
+      "target": [
+        "Receive Order Confirmation"
+      ]
+    },
+    {
+      "id": "C4",
+      "template": "AlternatePrecedence",
+      "type": "Binary",
+      "source": [
+        "Create Purchase Order Item"
+      ],
+      "target": [
+        "Change Price"
+      ],
+      "activation_conditions": [
+        "case:Item Type == 'Standard' AND Cumulative net worth (EUR) <= 8150 AND case:Item <= 460",
+        "case:Item Type == 'Standard' AND Cumulative net worth (EUR) <= 8150 AND case:Item > 460 AND case:Sub spend area text == 'Packaging - Other'",
+        "case:Item Type == 'Standard' AND Cumulative net worth (EUR) <= 8150 AND case:Item > 460 AND case:Sub spend area text == 'Products for Resale'",
+        "case:Item Type == 'Standard' AND Cumulative net worth (EUR) <= 8150 AND case:Item > 460 AND case:Sub spend area text == 'Trading products (old structure)'",
+        "case:Item Type == 'Standard' AND Cumulative net worth (EUR) <= 8150 AND case:Item > 460 AND case:Sub spend area text == 'Labels'",
+        "case:Item Type == 'Standard' AND Cumulative net worth (EUR) <= 8150 AND case:Item > 460 AND case:Sub spend area text == 'Plastic Containers & Lids < 30L'",
+        "case:Item Type == 'Standard' AND Cumulative net worth (EUR) > 8150 AND case:Item <= 60",
+        "case:Item Type == 'Standard' AND Cumulative net worth (EUR) > 8150 AND case:Item > 60 AND case:Spend area text == 'Additives'",
+        "case:Item Type == 'Subcontracting' AND Cumulative net worth (EUR) <= 5650 AND case:Item > 700",
+        "case:Item Type == 'Third-party' AND case:Item <= 30 AND Cumulative net worth (EUR) > 100 AND case:Spend area text == 'Sales' AND case:Sub spend area text == 'Products for Resale' AND case:Spend classification text == 'NPR'",
+        "case:Item Type == 'Third-party' AND case:Item <= 30 AND Cumulative net worth (EUR) > 100 AND case:Spend area text == 'Trading & End Products'",
+        "case:Item Type == 'Third-party' AND case:Item > 30"
+      ],
+      "activation_conditions_reduced": [
+        "case:Item Type == 'Standard' AND Cumulative net worth (EUR) <= 8150 AND case:Item <= 460",
+        "case:Item Type == 'Standard' AND Cumulative net worth (EUR) <= 8150 AND case:Item > 460 AND case:Sub spend area text == 'Packaging - Other'",
+        "case:Item Type == 'Standard' AND Cumulative net worth (EUR) <= 8150 AND case:Item > 460 AND case:Sub spend area text == 'Products for Resale'",
+        "case:Item Type == 'Standard' AND Cumulative net worth (EUR) <= 8150 AND case:Item > 460 AND case:Sub spend area text == 'Trading products (old structure)'",
+        "case:Item Type == 'Standard' AND Cumulative net worth (EUR) <= 8150 AND case:Item > 460 AND case:Sub spend area text == 'Labels'",
+        "case:Item Type == 'Standard' AND Cumulative net worth (EUR) <= 8150 AND case:Item > 460 AND case:Sub spend area text == 'Plastic Containers & Lids < 30L'",
+        "case:Item Type == 'Standard' AND Cumulative net worth (EUR) > 8150 AND case:Item <= 60",
+        "case:Item Type == 'Standard' AND Cumulative net worth (EUR) > 8150 AND case:Item > 60 AND case:Spend area text == 'Additives'",
+        "case:Item Type == 'Subcontracting' AND Cumulative net worth (EUR) <= 5650 AND case:Item > 700",
+        "case:Item Type == 'Third-party' AND case:Item <= 30 AND Cumulative net worth (EUR) > 100 AND case:Spend area text == 'Sales' AND case:Sub spend area text == 'Products for Resale'",
+        "case:Item Type == 'Third-party' AND case:Item <= 30 AND Cumulative net worth (EUR) > 100 AND case:Spend area text == 'Trading & End Products'",
+        "case:Item Type == 'Third-party' AND case:Item > 30"
+      ],
+      "kept_attributes": [
+        "Cumulative net worth (EUR)",
+        "case:Sub spend area text",
+        "case:Spend area text",
+        "case:Item Type",
+        "case:Item"
+      ],
+      "shapley_contributions": {
+        "Cumulative net worth (EUR)": 2.91,
+        "case:Sub spend area text": 2.79,
+        "case:Spend area text": 1.71,
+        "case:Item Type": 1.6,
+        "case:Item": 0.38,
+        "case:Spend classification text": 0.03
+      },
+      "support": 0.9224
+    },
+    {
+      "id": "C5",
+      "template": "AlternatePrecedence",
+      "type": "Binary",
+      "source": [
+        "Create Purchase Order Item",
+        "Receive Order Confirmation",
+        "Change Price"
+      ],
+      "target": [
+        "Change Quantity"
+      ],
+      "activation_conditions": [
+        "Cumulative net worth (EUR) <= 7680 AND case:Item <= 180 AND case:Item Type == 'Standard'",
+        "Cumulative net worth (EUR) <= 7680 AND case:Item <= 180 AND case:Item Type == 'Subcontracting' AND case:Sub spend area text == 'Trading products (old structure)' AND case:Spend area text == 'Trading & End Products' AND case:Spend classification text == 'PR'",
+        "Cumulative net worth (EUR) <= 7680 AND case:Item <= 180 AND case:Item Type == 'Subcontracting' AND case:Sub spend area text == 'Warehousing'",
+        "Cumulative net worth (EUR) <= 7680 AND case:Item <= 180 AND case:Item Type == 'Subcontracting' AND case:Sub spend area text == 'Packaging - Other'",
+        "Cumulative net worth (EUR) <= 7680 AND case:Item > 180 AND case:Item Type == 'Standard'",
+        "Cumulative net worth (EUR) <= 7680 AND case:Item > 180 AND case:Item Type == 'Subcontracting' AND case:Spend area text == 'Trading & End Products' AND case:Sub spend area text == 'Trading products (old structure)' AND case:Spend classification text == 'PR'",
+        "Cumulative net worth (EUR) > 7680 AND case:Item <= 60 AND case:Item Type == 'Subcontracting' AND case:Spend area text == 'Sales'"
+      ],
+      "activation_conditions_reduced": [
+        "Cumulative net worth (EUR) <= 7680 AND case:Item Type == 'Standard'",
+        "Cumulative net worth (EUR) <= 7680 AND case:Item Type == 'Subcontracting' AND case:Sub spend area text == 'Trading products (old structure)' AND case:Spend area text == 'Trading & End Products'",
+        "Cumulative net worth (EUR) <= 7680 AND case:Item Type == 'Subcontracting' AND case:Sub spend area text == 'Warehousing'",
+        "Cumulative net worth (EUR) <= 7680 AND case:Item Type == 'Subcontracting' AND case:Sub spend area text == 'Packaging - Other'",
+        "Cumulative net worth (EUR) > 7680 AND case:Item Type == 'Subcontracting' AND case:Spend area text == 'Sales'"
+      ],
+      "kept_attributes": [
+        "Cumulative net worth (EUR)",
+        "case:Sub spend area text",
+        "case:Spend area text",
+        "case:Item Type"
+      ],
+      "shapley_contributions": {
+        "Cumulative net worth (EUR)": 3.26,
+        "case:Sub spend area text": 0.85,
+        "case:Spend area text": 0.53,
+        "case:Item Type": 0.2,
+        "case:Item": 0.16,
+        "case:Spend classification text": 0.05
+      },
+      "support": 0.8659
+    },
+    {
+      "id": "C6",
+      "template": "AlternatePrecedence",
+      "type": "Binary",
+      "source": [
+        "Change Quantity",
+        "Create Purchase Order Item",
+        "Receive Order Confirmation",
+        "Change Price"
+      ],
+      "target": [
+        "Record Goods Receipt"
+      ],
+      "activation_conditions": [
+        "Cumulative net worth (EUR) <= 1689 AND case:Item <= 1 AND case:Spend area text == 'Packaging' AND case:Sub spend area text == 'Labels' AND case:Item Type == 'Standard' AND case:Spend classification text == 'PR'",
+        "Cumulative net worth (EUR) <= 1689 AND case:Item > 1 AND case:Item Type == 'Standard'",
+        "Cumulative net worth (EUR) <= 1689 AND case:Item > 1 AND case:Item Type == 'Subcontracting' AND case:Sub spend area text == 'Warehousing' AND case:Spend area text == 'Logistics' AND case:Spend classification text == 'NPR'",
+        "Cumulative net worth (EUR) <= 1689 AND case:Item > 1 AND case:Item Type == 'Subcontracting' AND case:Sub spend area text == 'Sea'",
+        "Cumulative net worth (EUR) <= 1689 AND case:Item > 1 AND case:Item Type == 'Subcontracting' AND case:Sub spend area text == 'Process Automation & Instrumentation'",
+        "Cumulative net worth (EUR) <= 1689 AND case:Item > 1 AND case:Item Type == 'Subcontracting' AND case:Sub spend area text == 'MRO (components)'",
+        "Cumulative net worth (EUR) <= 1689 AND case:Item > 1 AND case:Item Type == 'Third-party' AND case:Sub spend area text == 'Trading products (old structure)' AND case:Spend area text == 'Trading & End Products' AND case:Spend classification text == 'PR'",
+        "Cumulative net worth (EUR) <= 1689 AND case:Item > 1 AND case:Item Type == 'Third-party' AND case:Sub spend area text == 'Products for Resale' AND case:Spend area text == 'Sales' AND case:Spend classification text == 'NPR'",
+        "Cumulative net worth (EUR) <= 1689 AND case:Item > 1 AND case:Item Type == 'Third-party' AND case:Sub spend area text == 'Business Gifts & Promotional Items'",
+        "Cumulative net worth (EUR) <= 1689 AND case:Item > 1 AND case:Item Type == 'Third-party' AND case:Sub spend area text == 'Laboratory Supplies & Services'",
+        "Cumulative net worth (EUR) > 1689 AND case:Item Type == 'Subcontracting' AND case:Item > 80",
+        "Cumulative net worth (EUR) > 1689 AND case:Item Type == 'Third-party' AND case:Item <= 10 AND case:Sub spend area text == 'Trading products (old structure)' AND case:Spend area text == 'Trading & End Products' AND case:Spend classification text == 'PR'",
+        "Cumulative net worth (EUR) > 1689 AND case:Item Type == 'Third-party' AND case:Item <= 10 AND case:Sub spend area text == 'Products for Resale'",
+        "Cumulative net worth (EUR) > 1689 AND case:Item Type == 'Third-party' AND case:Item > 10"
+      ],
+      "activation_conditions_reduced": [
+        "Cumulative net worth (EUR) <= 1689 AND case:Item Type == 'Standard'",
+        "Cumulative net worth (EUR) <= 1689 AND case:Item Type == 'Subcontracting' AND case:Sub spend area text == 'Warehousing' AND case:Spend area text == 'Logistics'",
+        "Cumulative net worth (EUR) <= 1689 AND case:Item Type == 'Subcontracting' AND case:Sub spend area text == 'Sea'",
+        "Cumulative net worth (EUR) <= 1689 AND case:Item Type == 'Subcontracting' AND case:Sub spend area text == 'Process Automation & Instrumentation'",
+        "Cumulative net worth (EUR) <= 1689 AND case:Item Type == 'Subcontracting' AND case:Sub spend area text == 'MRO (components)'",
+        "Cumulative net worth (EUR) <= 1689 AND case:Item Type == 'Third-party' AND case:Sub spend area text == 'Trading products (old structure)' AND case:Spend area text == 'Trading & End Products'",
+        "Cumulative net worth (EUR) <= 1689 AND case:Item Type == 'Third-party' AND case:Sub spend area text == 'Products for Resale' AND case:Spend area text == 'Sales'",
+        "Cumulative net worth (EUR) <= 1689 AND case:Item Type == 'Third-party' AND case:Sub spend area text == 'Business Gifts & Promotional Items'",
+        "Cumulative net worth (EUR) <= 1689 AND case:Item Type == 'Third-party' AND case:Sub spend area text == 'Laboratory Supplies & Services'",
+        "Cumulative net worth (EUR) > 1689 AND case:Item Type == 'Subcontracting' AND case:Spend area text == 'Trading & End Products' AND case:Sub spend area text == 'Trading products (old structure)'",
+        "Cumulative net worth (EUR) > 1689 AND case:Item Type == 'Third-party' AND case:Sub spend area text == 'Trading products (old structure)' AND case:Spend area text == 'Trading & End Products'",
+        "Cumulative net worth (EUR) > 1689 AND case:Item Type == 'Third-party' AND case:Sub spend area text == 'Products for Resale'",
+        "Cumulative net worth (EUR) > 1689 AND case:Item Type == 'Third-party' AND case:Sub spend area text == 'Laboratory Supplies & Services'"
+      ],
+      "kept_attributes": [
+        "Cumulative net worth (EUR)",
+        "case:Sub spend area text",
+        "case:Item Type",
+        "case:Spend area text"
+      ],
+      "shapley_contributions": {
+        "Cumulative net worth (EUR)": 10.69,
+        "case:Sub spend area text": 3.32,
+        "case:Item Type": 0.61,
+        "case:Spend area text": 0.58,
+        "case:Item": 0.48,
+        "case:Spend classification text": 0.21
+      },
+      "support": 0.9696
+    },
+    {
+      "id": "C7",
+      "template": "AlternatePrecedence",
+      "type": "Binary",
+      "source": [
+        "Change Quantity",
+        "Create Purchase Order Item",
+        "Receive Order Confirmation",
+        "Change Price"
+      ],
+      "target": [
+        "Record Invoice Receipt"
+      ],
+      "activation_conditions": [
+        "Cumulative net worth (EUR) <= 2402 AND case:Item <= 1 AND case:Spend area text == 'Packaging' AND case:Sub spend area text == 'Labels' AND case:Item Type == 'Standard' AND case:Spend classification text == 'PR'",
+        "Cumulative net worth (EUR) <= 2402 AND case:Item > 1 AND case:Item Type == 'Standard'",
+        "Cumulative net worth (EUR) <= 2402 AND case:Item > 1 AND case:Item Type == 'Third-party' AND case:Sub spend area text == 'Products for Resale' AND case:Spend area text == 'Sales' AND case:Spend classification text == 'NPR'",
+        "Cumulative net worth (EUR) <= 2402 AND case:Item > 1 AND case:Item Type == 'Third-party' AND case:Sub spend area text == 'MRO (components)'",
+        "Cumulative net worth (EUR) <= 2402 AND case:Item > 1 AND case:Item Type == 'Third-party' AND case:Sub spend area text == 'Trading products (old structure)' AND case:Spend area text == 'Trading & End Products' AND case:Spend classification text == 'PR'",
+        "Cumulative net worth (EUR) <= 2402 AND case:Item > 1 AND case:Item Type == 'Third-party' AND case:Sub spend area text == 'Business Gifts & Promotional Items' AND case:Spend area text == 'Sales' AND case:Spend classification text == 'NPR'",
+        "Cumulative net worth (EUR) <= 2402 AND case:Item > 1 AND case:Item Type == 'Third-party' AND case:Sub spend area text == 'Color Collateral'",
+        "Cumulative net worth (EUR) <= 2402 AND case:Item > 1 AND case:Item Type == 'Subcontracting' AND case:Sub spend area text == 'Sulphate' AND case:Spend area text == 'Titanium Dioxides' AND case:Spend classification text == 'PR'",
+        "Cumulative net worth (EUR) <= 2402 AND case:Item > 1 AND case:Item Type == 'Subcontracting' AND case:Sub spend area text == 'Process Automation & Instrumentation'",
+        "Cumulative net worth (EUR) <= 2402 AND case:Item > 1 AND case:Item Type == 'Subcontracting' AND case:Sub spend area text == 'Products for Resale'",
+        "Cumulative net worth (EUR) > 2402 AND case:Item <= 30 AND case:Item Type == 'Third-party' AND case:Sub spend area text == 'Products for Resale'",
+        "Cumulative net worth (EUR) > 2402 AND case:Item <= 30 AND case:Item Type == 'Subcontracting' AND case:Spend area text == 'Sales'",
+        "Cumulative net worth (EUR) > 2402 AND case:Item <= 30 AND case:Item Type == 'Subcontracting' AND case:Spend area text == 'Packaging'",
+        "Cumulative net worth (EUR) > 2402 AND case:Item > 30 AND case:Item Type == 'Third-party' AND case:Sub spend area text == 'Business Gifts & Promotional Items'"
+      ],
+      "activation_conditions_reduced": [
+        "Cumulative net worth (EUR) <= 2402 AND case:Item Type == 'Standard'",
+        "Cumulative net worth (EUR) <= 2402 AND case:Item Type == 'Third-party' AND case:Sub spend area text == 'Products for Resale' AND case:Spend area text == 'Sales'",
+        "Cumulative net worth (EUR) <= 2402 AND case:Item Type == 'Third-party' AND case:Sub spend area text == 'MRO (components)'",
+        "Cumulative net worth (EUR) <= 2402 AND case:Item Type == 'Third-party' AND case:Sub spend area text == 'Trading products (old structure)' AND case:Spend area text == 'Trading & End Products'",
+        "Cumulative net worth (EUR) <= 2402 AND case:Item Type == 'Third-party' AND case:Sub spend area text == 'Business Gifts & Promotional Items' AND case:Spend area text == 'Sales'",
+        "Cumulative net worth (EUR) <= 2402 AND case:Item Type == 'Third-party' AND case:Sub spend area text == 'Color Collateral'",
+        "Cumulative net worth (EUR) <= 2402 AND case:Item Type == 'Subcontracting' AND case:Sub spend area text == 'Sulphate' AND case:Spend area text == 'Titanium Dioxides'",
+        "Cumulative net worth (EUR) <= 2402 AND case:Item Type == 'Subcontracting' AND case:Sub spend area text == 'Process Automation & Instrumentation'",
+        "Cumulative net worth (EUR) <= 2402 AND case:Item Type == 'Subcontracting' AND case:Sub spend area text == 'Products for Resale'",
+        "Cumulative net worth (EUR) > 2402 AND case:Item Type == 'Subcontracting' AND case:Spend area text == 'Sales'",
+        "Cumulative net worth (EUR) > 2402 AND case:Item Type == 'Subcontracting' AND case:Spend area text == 'Packaging'"
+      ],
+      "kept_attributes": [
+        "Cumulative net worth (EUR)",
+        "case:Sub spend area text",
+        "case:Spend area text",
+        "case:Item Type"
+      ],
+      "shapley_contributions": {
+        "Cumulative net worth (EUR)": 3.25,
+        "case:Sub spend area text": 1.86,
+        "case:Spend area text": 0.45,
+        "case:Item Type": 0.41,
+        "case:Item": 0.14,
+        "case:Spend classification text": 0.04
+      },
+      "support": 0.9603
+    },
+    {
+      "id": "C8",
+      "template": "AlternatePrecedence",
+      "type": "Binary",
+      "source": [
+        "Create Purchase Order Item",
+        "Receive Order Confirmation",
+        "Change Price"
+      ],
+      "target": [
+        "Vendor creates invoice"
+      ],
+      "activation_conditions": [
+        "Cumulative net worth (EUR) <= 239 AND case:Item Type == 'Standard' AND case:Item <= 20",
+        "Cumulative net worth (EUR) <= 239 AND case:Item Type == 'Standard' AND case:Item > 20 AND case:Sub spend area text == 'Trading products (old structure)' AND case:Spend area text == 'Trading & End Products' AND case:Spend classification text == 'PR'",
+        "Cumulative net worth (EUR) <= 239 AND case:Item Type == 'Standard' AND case:Item > 20 AND case:Sub spend area text == 'Products for Resale' AND case:Spend area text == 'Sales' AND case:Spend classification text == 'NPR'",
+        "Cumulative net worth (EUR) <= 239 AND case:Item Type == 'Standard' AND case:Item > 20 AND case:Sub spend area text == 'Labels' AND case:Spend area text == 'Packaging' AND case:Spend classification text == 'PR'",
+        "Cumulative net worth (EUR) <= 239 AND case:Item Type == 'Standard' AND case:Item > 20 AND case:Sub spend area text == 'Metal Containers & Lids < 30L' AND case:Spend area text == 'Packaging' AND case:Spend classification text == 'PR'",
+        "Cumulative net worth (EUR) <= 239 AND case:Item Type == 'Standard' AND case:Item > 20 AND case:Sub spend area text == 'Packaging - Other' AND case:Spend area text == 'Packaging' AND case:Spend classification text == 'PR'",
+        "Cumulative net worth (EUR) <= 239 AND case:Item Type == 'Standard' AND case:Item > 20 AND case:Sub spend area text == 'MRO (components)' AND case:Spend area text == 'CAPEX & SOCS' AND case:Spend classification text == 'NPR'",
+        "Cumulative net worth (EUR) <= 239 AND case:Item Type == 'Standard' AND case:Item > 20 AND case:Sub spend area text == 'Customers' AND case:Spend area text == 'Others' AND case:Spend classification text == 'OTHER'",
+        "Cumulative net worth (EUR) <= 239 AND case:Item Type == 'Standard' AND case:Item > 20 AND case:Sub spend area text == 'Laboratory Supplies & Services' AND case:Spend area text == 'CAPEX & SOCS' AND case:Spend classification text == 'NPR'",
+        "Cumulative net worth (EUR) <= 239 AND case:Item Type == 'Standard' AND case:Item > 20 AND case:Sub spend area text == 'Business Gifts & Promotional Items' AND case:Spend area text == 'Sales' AND case:Spend classification text == 'NPR'",
+        "Cumulative net worth (EUR) <= 239 AND case:Item Type == 'Standard' AND case:Item > 20 AND case:Sub spend area text == 'Color Collateral' AND case:Spend area text == 'Sales' AND case:Spend classification text == 'NPR'",
+        "Cumulative net worth (EUR) <= 239 AND case:Item Type == 'Standard' AND case:Item > 20 AND case:Sub spend area text == 'Point of Sales'",
+        "Cumulative net worth (EUR) <= 239 AND case:Item Type == 'Standard' AND case:Item > 20 AND case:Sub spend area text == 'Adhesion Promotors'",
+        "Cumulative net worth (EUR) <= 239 AND case:Item Type == 'Standard' AND case:Item > 20 AND case:Sub spend area text == 'Mixing Machines'",
+        "Cumulative net worth (EUR) <= 239 AND case:Item Type == 'Standard' AND case:Item > 20 AND case:Sub spend area text == 'Glycol & Ether Solvents'",
+        "Cumulative net worth (EUR) <= 239 AND case:Item Type == 'Standard' AND case:Item > 20 AND case:Sub spend area text == 'Extenders'",
+        "Cumulative net worth (EUR) <= 239 AND case:Item Type == 'Standard' AND case:Item > 20 AND case:Sub spend area text == 'Defoamers & Antifoams'",
+        "Cumulative net worth (EUR) <= 239 AND case:Item Type == 'Standard' AND case:Item > 20 AND case:Sub spend area text == 'Surfactants'",
+        "Cumulative net worth (EUR) <= 239 AND case:Item Type == 'Standard' AND case:Item > 20 AND case:Sub spend area text == 'Alcohol Solvents'",
+        "Cumulative net worth (EUR) <= 239 AND case:Item Type == 'Standard' AND case:Item > 20 AND case:Sub spend area text == 'Plastic Film'",
+        "Cumulative net worth (EUR) <= 239 AND case:Item Type == 'Standard' AND case:Item > 20 AND case:Sub spend area text == 'Equipment'",
+        "Cumulative net worth (EUR) <= 239 AND case:Item Type == 'Third-party' AND case:Sub spend area text == 'Trading products (old structure)' AND case:Item > 600",
+        "Cumulative net worth (EUR) <= 239 AND case:Item Type == 'Third-party' AND case:Sub spend area text == 'Products for Resale' AND case:Item <= 110 AND case:Spend area text == 'Sales' AND case:Spend classification text == 'NPR'",
+        "Cumulative net worth (EUR) <= 239 AND case:Item Type == 'Third-party' AND case:Sub spend area text == 'Products for Resale' AND case:Item > 110",
+        "Cumulative net worth (EUR) <= 239 AND case:Item Type == 'Third-party' AND case:Sub spend area text == 'Laboratory Supplies & Services'",
+        "Cumulative net worth (EUR) <= 239 AND case:Item Type == 'Third-party' AND case:Sub spend area text == 'Business Gifts & Promotional Items'",
+        "Cumulative net worth (EUR) > 239 AND case:Item <= 220 AND case:Item Type == 'Third-party' AND case:Sub spend area text == 'Products for Resale' AND case:Spend area text == 'Sales' AND case:Spend classification text == 'NPR'",
+        "Cumulative net worth (EUR) > 239 AND case:Item <= 220 AND case:Item Type == 'Third-party' AND case:Sub spend area text == 'Trading products (old structure)' AND case:Spend area text == 'Trading & End Products' AND case:Spend classification text == 'PR'",
+        "Cumulative net worth (EUR) > 239 AND case:Item <= 220 AND case:Item Type == 'Third-party' AND case:Sub spend area text == 'Business Gifts & Promotional Items' AND case:Spend area text == 'Sales' AND case:Spend classification text == 'NPR'",
+        "Cumulative net worth (EUR) > 239 AND case:Item <= 220 AND case:Item Type == 'Third-party' AND case:Sub spend area text == 'MRO (components)'",
+        "Cumulative net worth (EUR) > 239 AND case:Item > 220 AND case:Item Type == 'Subcontracting' AND case:Spend area text == 'Trading & End Products' AND case:Sub spend area text == 'Trading products (old structure)' AND case:Spend classification text == 'PR'"
+      ],
+      "activation_conditions_reduced": [
+        "Cumulative net worth (EUR) <= 239 AND case:Item Type == 'Standard' AND case:Item <= 20",
+        "Cumulative net worth (EUR) <= 239 AND case:Item Type == 'Standard' AND case:Item > 20 AND case:Sub spend area text == 'Trading products (old structure)' AND case:Spend area text == 'Trading & End Products'",
+        "Cumulative net worth (EUR) <= 239 AND case:Item Type == 'Standard' AND case:Item > 20 AND case:Sub spend area text == 'Products for Resale' AND case:Spend area text == 'Sales'",
+        "Cumulative net worth (EUR) <= 239 AND case:Item Type == 'Standard' AND case:Item > 20 AND case:Sub spend area text == 'Labels' AND case:Spend area text == 'Packaging'",
+        "Cumulative net worth (EUR) <= 239 AND case:Item Type == 'Standard' AND case:Item > 20 AND case:Sub spend area text == 'Metal Containers & Lids < 30L' AND case:Spend area text == 'Packaging'",
+        "Cumulative net worth (EUR) <= 239 AND case:Item Type == 'Standard' AND case:Item > 20 AND case:Sub spend area text == 'Packaging - Other' AND case:Spend area text == 'Packaging'",
+        "Cumulative net worth (EUR) <= 239 AND case:Item Type == 'Standard' AND case:Item > 20 AND case:Sub spend area text == 'MRO (components)' AND case:Spend area text == 'CAPEX & SOCS'",
+        "Cumulative net worth (EUR) <= 239 AND case:Item Type == 'Standard' AND case:Item > 20 AND case:Sub spend area text == 'Customers' AND case:Spend area text == 'Others'",
+        "Cumulative net worth (EUR) <= 239 AND case:Item Type == 'Standard' AND case:Item > 20 AND case:Sub spend area text == 'Laboratory Supplies & Services' AND case:Spend area text == 'CAPEX & SOCS'",
+        "Cumulative net worth (EUR) <= 239 AND case:Item Type == 'Standard' AND case:Item > 20 AND case:Sub spend area text == 'Business Gifts & Promotional Items' AND case:Spend area text == 'Sales'",
+        "Cumulative net worth (EUR) <= 239 AND case:Item Type == 'Standard' AND case:Item > 20 AND case:Sub spend area text == 'Color Collateral' AND case:Spend area text == 'Sales'",
+        "Cumulative net worth (EUR) <= 239 AND case:Item Type == 'Standard' AND case:Item > 20 AND case:Sub spend area text == 'Point of Sales'",
+        "Cumulative net worth (EUR) <= 239 AND case:Item Type == 'Standard' AND case:Item > 20 AND case:Sub spend area text == 'Adhesion Promotors'",
+        "Cumulative net worth (EUR) <= 239 AND case:Item Type == 'Standard' AND case:Item > 20 AND case:Sub spend area text == 'Mixing Machines'",
+        "Cumulative net worth (EUR) <= 239 AND case:Item Type == 'Standard' AND case:Item > 20 AND case:Sub spend area text == 'Glycol & Ether Solvents'",
+        "Cumulative net worth (EUR) <= 239 AND case:Item Type == 'Standard' AND case:Item > 20 AND case:Sub spend area text == 'Extenders'",
+        "Cumulative net worth (EUR) <= 239 AND case:Item Type == 'Standard' AND case:Item > 20 AND case:Sub spend area text == 'Defoamers & Antifoams'",
+        "Cumulative net worth (EUR) <= 239 AND case:Item Type == 'Standard' AND case:Item > 20 AND case:Sub spend area text == 'Surfactants'",
+        "Cumulative net worth (EUR) <= 239 AND case:Item Type == 'Standard' AND case:Item > 20 AND case:Sub spend area text == 'Alcohol Solvents'",
+        "Cumulative net worth (EUR) <= 239 AND case:Item Type == 'Standard' AND case:Item > 20 AND case:Sub spend area text == 'Plastic Film'",
+        "Cumulative net worth (EUR) <= 239 AND case:Item Type == 'Standard' AND case:Item > 20 AND case:Sub spend area text == 'Equipment'",
+        "Cumulative net worth (EUR) <= 239 AND case:Item Type == 'Third-party' AND case:Sub spend area text == 'Trading products (old structure)' AND case:Item > 600",
+        "Cumulative net worth (EUR) <= 239 AND case:Item Type == 'Third-party' AND case:Sub spend area text == 'Products for Resale' AND case:Item <= 110 AND case:Spend area text == 'Sales'",
+        "Cumulative net worth (EUR) <= 239 AND case:Item Type == 'Third-party' AND case:Sub spend area text == 'Products for Resale' AND case:Item > 110",
+        "Cumulative net worth (EUR) <= 239 AND case:Item Type == 'Third-party' AND case:Sub spend area text == 'Laboratory Supplies & Services'",
+        "Cumulative net worth (EUR) <= 239 AND case:Item Type == 'Third-party' AND case:Sub spend area text == 'Business Gifts & Promotional Items'",
+        "Cumulative net worth (EUR) > 239 AND case:Item <= 220 AND case:Item Type == 'Third-party' AND case:Sub spend area text == 'Products for Resale' AND case:Spend area text == 'Sales'",
+        "Cumulative net worth (EUR) > 239 AND case:Item <= 220 AND case:Item Type == 'Third-party' AND case:Sub spend area text == 'Trading products (old structure)' AND case:Spend area text == 'Trading & End Products'",
+        "Cumulative net worth (EUR) > 239 AND case:Item <= 220 AND case:Item Type == 'Third-party' AND case:Sub spend area text == 'Business Gifts & Promotional Items' AND case:Spend area text == 'Sales'",
+        "Cumulative net worth (EUR) > 239 AND case:Item <= 220 AND case:Item Type == 'Third-party' AND case:Sub spend area text == 'MRO (components)'",
+        "Cumulative net worth (EUR) > 239 AND case:Item > 220 AND case:Item Type == 'Subcontracting' AND case:Spend area text == 'Trading & End Products' AND case:Sub spend area text == 'Trading products (old structure)'"
+      ],
+      "kept_attributes": [
+        "case:Sub spend area text",
+        "Cumulative net worth (EUR)",
+        "case:Spend area text",
+        "case:Item",
+        "case:Item Type"
+      ],
+      "shapley_contributions": {
+        "case:Sub spend area text": 4.91,
+        "Cumulative net worth (EUR)": 4.52,
+        "case:Spend area text": 3.16,
+        "case:Item": 1.17,
+        "case:Item Type": 0.73,
+        "case:Spend classification text": 0.2
+      },
+      "support": 0.9655
+    },
+    {
+      "id": "C9",
+      "template": "AlternatePrecedence",
+      "type": "Binary",
+      "source": [
+        "Vendor creates invoice",
+        "Record Goods Receipt",
+        "Record Invoice Receipt"
+      ],
+      "target": [
+        "Remove Payment Block"
+      ]
+    },
+    {
+      "id": "C10",
+      "template": "AlternatePrecedence",
+      "type": "Binary",
+      "source": [
+        "Remove Payment Block",
+        "Vendor creates invoice",
+        "Record Goods Receipt",
+        "Record Invoice Receipt"
+      ],
+      "target": [
+        "Clear Invoice"
+      ]
+    }
+  ],
+  "irrelevant_columns": [
+    "concept:name",
+    "time:timestamp",
+    "case:concept:name",
+    "case:Item Category",
+    "User",
+    "case:GR-Based Inv. Verif.",
+    "case:Goods Receipt",
+    "case:Document Type",
+    "case:Name",
+    "case:Vendor",
+    "case:Source",
+    "org:resource",
+    "case:Purch. Doc. Category name",
+    "case:Purchasing Document",
+    "case:Company"
+  ],
+  "discrete_numeric_columns": [],
+  "attribute_selection": {
+    "method": "relative",
+    "threshold": 5.0,
+    "min_explained": 2.0
+  }
+}

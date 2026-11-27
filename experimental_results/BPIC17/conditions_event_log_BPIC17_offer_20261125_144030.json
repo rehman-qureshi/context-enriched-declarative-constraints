@@ -1,0 +1,172 @@
+{
+  "constraints": [
+    {
+      "id": "C1",
+      "template": "AtLeastOne",
+      "type": "Unary",
+      "activity": [
+        "O_Create Offer"
+      ]
+    },
+    {
+      "id": "C2",
+      "template": "End",
+      "type": "Unary",
+      "activity": [
+        "O_Refused",
+        "O_Cancelled",
+        "O_Accepted",
+        "O_Sent (mail and online)"
+      ]
+    },
+    {
+      "id": "C3",
+      "template": "AlternatePrecedence",
+      "type": "Binary",
+      "source": [
+        "O_Created",
+        "O_Sent (mail and online)"
+      ],
+      "target": [
+        "O_Sent (mail and online)"
+      ]
+    },
+    {
+      "id": "C4",
+      "template": "AlternatePrecedence",
+      "type": "Binary",
+      "source": [
+        "O_Returned"
+      ],
+      "target": [
+        "O_Accepted"
+      ]
+    },
+    {
+      "id": "C5",
+      "template": "AlternatePrecedence",
+      "type": "Binary",
+      "source": [
+        "O_Accepted",
+        "O_Sent (mail and online)",
+        "O_Cancelled"
+      ],
+      "target": [
+        "O_Cancelled"
+      ],
+      "activation_conditions": [
+        "case:LoanGoal == 'Car' AND NumberOfTerms > 12 AND MonthlyCost <= 410 AND CreditScore <= 990 AND case:RequestedAmount <= 1000 AND OfferedAmount <= 25000",
+        "case:LoanGoal == 'Car' AND NumberOfTerms > 12 AND MonthlyCost <= 410 AND CreditScore <= 990 AND case:RequestedAmount > 1000 AND FirstWithdrawalAmount <= 11700",
+        "case:LoanGoal == 'Car' AND NumberOfTerms > 12 AND MonthlyCost <= 410 AND CreditScore <= 990 AND case:RequestedAmount > 1000 AND FirstWithdrawalAmount > 11700",
+        "case:LoanGoal == 'Car' AND NumberOfTerms > 12 AND MonthlyCost <= 410 AND CreditScore > 990",
+        "case:LoanGoal == 'Car' AND NumberOfTerms > 12 AND MonthlyCost > 410 AND OfferedAmount <= 7000",
+        "case:LoanGoal == 'Car' AND NumberOfTerms > 12 AND MonthlyCost > 410 AND OfferedAmount > 7000 AND FirstWithdrawalAmount > 25500",
+        "case:LoanGoal == 'Unknown' AND NumberOfTerms <= 125 AND MonthlyCost <= 70",
+        "case:LoanGoal == 'Unknown' AND NumberOfTerms <= 125 AND MonthlyCost > 70 AND OfferedAmount <= 46000 AND FirstWithdrawalAmount <= 37000 AND CreditScore > 0",
+        "case:LoanGoal == 'Unknown' AND NumberOfTerms <= 125 AND MonthlyCost > 70 AND OfferedAmount <= 46000 AND FirstWithdrawalAmount > 37000",
+        "case:LoanGoal == 'Unknown' AND NumberOfTerms > 125 AND MonthlyCost > 350",
+        "case:LoanGoal == 'Existing loan takeover' AND CreditScore <= 0 AND MonthlyCost <= 230 AND OfferedAmount <= 10000 AND NumberOfTerms <= 120 AND case:RequestedAmount <= 10000",
+        "case:LoanGoal == 'Existing loan takeover' AND CreditScore <= 0 AND MonthlyCost > 230 AND OfferedAmount <= 33000 AND case:RequestedAmount <= 8400",
+        "case:LoanGoal == 'Existing loan takeover' AND CreditScore <= 0 AND MonthlyCost > 230 AND OfferedAmount <= 33000 AND case:RequestedAmount > 8400 AND case:ApplicationType == 'New credit'",
+        "case:LoanGoal == 'Existing loan takeover' AND CreditScore <= 0 AND MonthlyCost > 230 AND OfferedAmount <= 33000 AND case:RequestedAmount > 8400 AND case:ApplicationType == 'Limit raise'",
+        "case:LoanGoal == 'Existing loan takeover' AND CreditScore <= 0 AND MonthlyCost > 230 AND OfferedAmount > 33000 AND NumberOfTerms > 80 AND case:RequestedAmount > 39000",
+        "case:LoanGoal == 'Existing loan takeover' AND CreditScore > 0",
+        "case:LoanGoal == 'Remaining debt home' AND CreditScore <= 0 AND FirstWithdrawalAmount <= 4000",
+        "case:LoanGoal == 'Remaining debt home' AND CreditScore > 0",
+        "case:LoanGoal == 'Home improvement' AND CreditScore <= 0 AND NumberOfTerms <= 48 AND MonthlyCost <= 199",
+        "case:LoanGoal == 'Home improvement' AND CreditScore <= 0 AND NumberOfTerms <= 48 AND MonthlyCost > 199 AND FirstWithdrawalAmount > 32000",
+        "case:LoanGoal == 'Home improvement' AND CreditScore <= 0 AND NumberOfTerms > 48 AND MonthlyCost <= 360 AND FirstWithdrawalAmount <= 5000 AND OfferedAmount <= 20000",
+        "case:LoanGoal == 'Home improvement' AND CreditScore <= 0 AND NumberOfTerms > 48 AND MonthlyCost <= 360 AND FirstWithdrawalAmount > 5000 AND OfferedAmount <= 34000",
+        "case:LoanGoal == 'Home improvement' AND CreditScore <= 0 AND NumberOfTerms > 48 AND MonthlyCost > 360 AND OfferedAmount <= 37000 AND FirstWithdrawalAmount <= 15000",
+        "case:LoanGoal == 'Home improvement' AND CreditScore <= 0 AND NumberOfTerms > 48 AND MonthlyCost > 360 AND OfferedAmount <= 37000 AND FirstWithdrawalAmount > 15000",
+        "case:LoanGoal == 'Home improvement' AND CreditScore <= 0 AND NumberOfTerms > 48 AND MonthlyCost > 360 AND OfferedAmount > 37000 AND case:ApplicationType == 'New credit'",
+        "case:LoanGoal == 'Home improvement' AND CreditScore > 0",
+        "case:LoanGoal == 'Tax payments'",
+        "case:LoanGoal == 'Not speficied' AND CreditScore <= 0 AND FirstWithdrawalAmount <= 5000 AND case:RequestedAmount <= 20000 AND OfferedAmount > 10000 AND NumberOfTerms <= 120",
+        "case:LoanGoal == 'Not speficied' AND CreditScore <= 0 AND FirstWithdrawalAmount <= 5000 AND case:RequestedAmount <= 20000 AND OfferedAmount > 10000 AND NumberOfTerms > 120",
+        "case:LoanGoal == 'Not speficied' AND CreditScore <= 0 AND FirstWithdrawalAmount > 5000 AND NumberOfTerms <= 45",
+        "case:LoanGoal == 'Not speficied' AND CreditScore <= 0 AND FirstWithdrawalAmount > 5000 AND NumberOfTerms > 45 AND case:RequestedAmount > 55000",
+        "case:LoanGoal == 'Not speficied' AND CreditScore > 0",
+        "case:LoanGoal == 'Extra spending limit' AND NumberOfTerms <= 100 AND MonthlyCost <= 200 AND OfferedAmount > 8000",
+        "case:LoanGoal == 'Extra spending limit' AND NumberOfTerms > 100 AND MonthlyCost > 110",
+        "case:LoanGoal == 'Other, see explanation' AND case:RequestedAmount <= 45000 AND MonthlyCost <= 470 AND case:ApplicationType == 'New credit' AND FirstWithdrawalAmount <= 0 AND NumberOfTerms <= 37",
+        "case:LoanGoal == 'Other, see explanation' AND case:RequestedAmount <= 45000 AND MonthlyCost <= 470 AND case:ApplicationType == 'New credit' AND FirstWithdrawalAmount > 0 AND OfferedAmount <= 24000",
+        "case:LoanGoal == 'Other, see explanation' AND case:RequestedAmount <= 45000 AND MonthlyCost <= 470 AND case:ApplicationType == 'Limit raise'",
+        "case:LoanGoal == 'Other, see explanation' AND case:RequestedAmount <= 45000 AND MonthlyCost > 470 AND FirstWithdrawalAmount > 28000",
+        "case:LoanGoal == 'Other, see explanation' AND case:RequestedAmount > 45000",
+        "case:LoanGoal == 'Caravan / Camper' AND NumberOfTerms <= 125 AND CreditScore > 0",
+        "case:LoanGoal == 'Caravan / Camper' AND NumberOfTerms > 125",
+        "case:LoanGoal == 'Boat'"
+      ],
+      "activation_conditions_reduced": [],
+      "kept_attributes": [],
+      "shapley_contributions": {
+        "case:LoanGoal": 0.69,
+        "case:ApplicationType": 0.0,
+        "case:RequestedAmount": 0.0,
+        "FirstWithdrawalAmount": 0.0,
+        "NumberOfTerms": 0.0,
+        "MonthlyCost": 0.0,
+        "CreditScore": 0.0,
+        "OfferedAmount": 0.0
+      },
+      "support": 0.9513
+    },
+    {
+      "id": "C6",
+      "template": "AlternatePrecedence",
+      "type": "Binary",
+      "source": [
+        "O_Accepted",
+        "O_Cancelled",
+        "O_Sent (mail and online)",
+        "O_Refused"
+      ],
+      "target": [
+        "O_Refused"
+      ]
+    },
+    {
+      "id": "C7",
+      "template": "AlternatePrecedence",
+      "type": "Binary",
+      "source": [
+        "O_Create Offer"
+      ],
+      "target": [
+        "O_Created"
+      ]
+    },
+    {
+      "id": "C8",
+      "template": "AlternatePrecedence",
+      "type": "Binary",
+      "source": [
+        "O_Sent (mail and online)",
+        "O_Returned"
+      ],
+      "target": [
+        "O_Returned"
+      ]
+    }
+  ],
+  "irrelevant_columns": [
+    "Action",
+    "org:resource",
+    "concept:name",
+    "EventOrigin",
+    "EventID",
+    "lifecycle:transition",
+    "time:timestamp",
+    "case:concept:name",
+    "OfferID",
+    "Selected",
+    "Accepted"
+  ],
+  "discrete_numeric_columns": [],
+  "attribute_selection": {
+    "method": "relative",
+    "threshold": 5.0,
+    "min_explained": 2.0
+  }
+}

@@ -1,0 +1,66 @@
+Constraint ID,Constraint,Support,Count (Activation Conditions),Activation Conditions,Shapley Contributions (Share of Outcome Entropy),Explained by All Attributes (%),Kept Attributes,Count (Reduced Activation Conditions),Reduced Activation Conditions
+C1,"AlternateResponse({Receive Goods}, {Add Tariff}) ",0.5,20,"1. case:Origin == 'Non-EU' AND case:ItemName == 't-shirt' AND case:ItemValue > 150
+; 2. case:Origin == 'Non-EU' AND case:ItemName == 'kettle' AND case:ItemValue > 150
+; 3. case:Origin == 'Non-EU' AND case:ItemName == 'dustbin' AND case:ItemValue > 150
+; 4. case:Origin == 'Non-EU' AND case:ItemName == 'coffee-table' AND case:ItemValue > 150
+; 5. case:Origin == 'Non-EU' AND case:ItemName == 'chair' AND case:ItemValue > 150
+; 6. case:Origin == 'Non-EU' AND case:ItemName == 'scarf' AND case:ItemValue > 150
+; 7. case:Origin == 'Non-EU' AND case:ItemName == 'bookshelf' AND case:ItemValue > 150
+; 8. case:Origin == 'Non-EU' AND case:ItemName == 'desk' AND case:ItemValue > 150
+; 9. case:Origin == 'Non-EU' AND case:ItemName == 'jacket' AND case:ItemValue > 150
+; 10. case:Origin == 'Non-EU' AND case:ItemName == 'presenter'
+; 11. case:Origin == 'Non-EU' AND case:ItemName == 'cigarettes'
+; 12. case:Origin == 'Non-EU' AND case:ItemName == 'printer'
+; 13. case:Origin == 'Non-EU' AND case:ItemName == 'perfume'
+; 14. case:Origin == 'Non-EU' AND case:ItemName == 'wine'
+; 15. case:Origin == 'Non-EU' AND case:ItemName == 'calculator'
+; 16. case:Origin == 'Non-EU' AND case:ItemName == 'alcohol'
+; 17. case:Origin == 'Non-EU' AND case:ItemName == 'tobacco'
+; 18. case:Origin == 'Non-EU' AND case:ItemName == 'headset'
+; 19. case:Origin == 'Non-EU' AND case:ItemName == 'laptop'
+; 20. case:Origin == 'Non-EU' AND case:ItemName == 'smartphone'
+",case:Origin: 65.64%; case:ItemType: 8.54%; case:ItemValue: 5.44%; case:ItemName: 4.41%; case:RiskLevel: 1.01%; case:GrossWeightKg: 0.95%; case:CustomsBroker: 0.02%; case:Destination: 0.0%,86.01,case:Origin; case:ItemType; case:ItemValue; case:ItemName,20,"1. case:Origin == 'Non-EU' AND case:ItemName == 't-shirt' AND case:ItemValue > 150
+; 2. case:Origin == 'Non-EU' AND case:ItemName == 'kettle' AND case:ItemValue > 150
+; 3. case:Origin == 'Non-EU' AND case:ItemName == 'dustbin' AND case:ItemValue > 150
+; 4. case:Origin == 'Non-EU' AND case:ItemName == 'coffee-table' AND case:ItemValue > 150
+; 5. case:Origin == 'Non-EU' AND case:ItemName == 'chair' AND case:ItemValue > 150
+; 6. case:Origin == 'Non-EU' AND case:ItemName == 'scarf' AND case:ItemValue > 150
+; 7. case:Origin == 'Non-EU' AND case:ItemName == 'bookshelf' AND case:ItemValue > 150
+; 8. case:Origin == 'Non-EU' AND case:ItemName == 'desk' AND case:ItemValue > 150
+; 9. case:Origin == 'Non-EU' AND case:ItemName == 'jacket' AND case:ItemValue > 150
+; 10. case:Origin == 'Non-EU' AND case:ItemName == 'presenter'
+; 11. case:Origin == 'Non-EU' AND case:ItemName == 'cigarettes'
+; 12. case:Origin == 'Non-EU' AND case:ItemName == 'printer'
+; 13. case:Origin == 'Non-EU' AND case:ItemName == 'perfume'
+; 14. case:Origin == 'Non-EU' AND case:ItemName == 'wine'
+; 15. case:Origin == 'Non-EU' AND case:ItemName == 'calculator'
+; 16. case:Origin == 'Non-EU' AND case:ItemName == 'alcohol'
+; 17. case:Origin == 'Non-EU' AND case:ItemName == 'tobacco'
+; 18. case:Origin == 'Non-EU' AND case:ItemName == 'headset'
+; 19. case:Origin == 'Non-EU' AND case:ItemName == 'laptop'
+; 20. case:Origin == 'Non-EU' AND case:ItemName == 'smartphone'
+"
+C2,"AlternateResponse({Conduct Risk Assessment}, {Inspect Goods}) ",0.5,10,"1. case:RiskLevel == 'low' AND case:ItemName == 'cigarettes' AND case:Origin == 'Non-EU'
+; 2. case:RiskLevel == 'low' AND case:ItemName == 'alcohol' AND case:Origin == 'Non-EU'
+; 3. case:RiskLevel == 'low' AND case:ItemName == 't-shirt' AND case:Origin == 'Non-EU'
+; 4. case:RiskLevel == 'low' AND case:ItemName == 'tobacco' AND case:Origin == 'Non-EU'
+; 5. case:RiskLevel == 'low' AND case:ItemName == 'wine' AND case:Origin == 'Non-EU'
+; 6. case:RiskLevel == 'low' AND case:ItemName == 'jacket' AND case:Origin == 'Non-EU'
+; 7. case:RiskLevel == 'low' AND case:ItemName == 'scarf' AND case:Origin == 'Non-EU'
+; 8. case:RiskLevel == 'low' AND case:ItemName == 'perfume' AND case:Origin == 'Non-EU'
+; 9. case:RiskLevel == 'high'
+; 10. case:RiskLevel == 'medium'
+",case:RiskLevel: 57.45%; case:Origin: 24.75%; case:ItemType: 8.5%; case:ItemName: 5.79%; case:GrossWeightKg: 0.28%; case:ItemValue: 0.13%; case:Destination: 0.0%; case:CustomsBroker: 0.0%,96.9,case:RiskLevel; case:Origin; case:ItemType; case:ItemName,10,"1. case:RiskLevel == 'low' AND case:ItemName == 'cigarettes' AND case:Origin == 'Non-EU'
+; 2. case:RiskLevel == 'low' AND case:ItemName == 'alcohol' AND case:Origin == 'Non-EU'
+; 3. case:RiskLevel == 'low' AND case:ItemName == 't-shirt' AND case:Origin == 'Non-EU'
+; 4. case:RiskLevel == 'low' AND case:ItemName == 'tobacco' AND case:Origin == 'Non-EU'
+; 5. case:RiskLevel == 'low' AND case:ItemName == 'wine' AND case:Origin == 'Non-EU'
+; 6. case:RiskLevel == 'low' AND case:ItemName == 'jacket' AND case:Origin == 'Non-EU'
+; 7. case:RiskLevel == 'low' AND case:ItemName == 'scarf' AND case:Origin == 'Non-EU'
+; 8. case:RiskLevel == 'low' AND case:ItemName == 'perfume' AND case:Origin == 'Non-EU'
+; 9. case:RiskLevel == 'high'
+; 10. case:RiskLevel == 'medium'
+"
+
+Note: Only constraints with Support less than 0.98 are included in this report.
+"Attribute selection for the reduced activation conditions: {'method': 'relative', 'threshold': 5.0, 'min_explained': 2.0}"

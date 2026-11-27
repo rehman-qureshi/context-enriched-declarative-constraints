@@ -1,0 +1,74 @@
+{
+  "constraints": [
+    {
+      "id":"C1",  
+      "template": "AtLeastOne",
+       "type": "Unary",
+      "activity": ["O_Create Offer"]
+    },
+    {
+      "id":"C2",
+      "template": "End",
+      "type": "Unary",
+      "activity": ["O_Refused","O_Cancelled","O_Accepted","O_Sent (mail and online)"]
+    },
+    {
+      "id":"C3",            
+      "template": "AlternatePrecedence",
+      "type": "Binary",
+      "source": ["O_Created","O_Sent (mail and online)"],
+      "target": ["O_Sent (mail and online)"]
+    },
+    {
+      "id":"C4",            
+      "template": "AlternatePrecedence",
+      "type": "Binary",
+      "source": ["O_Returned"],
+      "target": ["O_Accepted"]
+    },
+    {
+      "id":"C5",            
+      "template": "AlternatePrecedence",
+      "type": "Binary",
+      "source": ["O_Accepted","O_Sent (mail and online)","O_Cancelled"],
+      "target": ["O_Cancelled"]
+    },
+    {
+      "id":"C6",            
+      "template": "AlternatePrecedence",
+      "type": "Binary",
+      "source": ["O_Accepted","O_Cancelled","O_Sent (mail and online)","O_Refused"],
+      "target": ["O_Refused"]
+    },
+    {
+      "id":"C7",            
+      "template": "AlternatePrecedence",
+      "type": "Binary",
+      "source": ["O_Create Offer"],
+      "target": ["O_Created"]
+    },
+    {
+      "id":"C8",            
+      "template": "AlternatePrecedence",
+      "type": "Binary",
+      "source": ["O_Sent (mail and online)","O_Returned"],
+      "target": ["O_Returned"]
+    }
+  ],
+  "irrelevant_columns": [
+    "Action",
+    "org:resource",
+    "concept:name",
+    "EventOrigin",
+    "EventID",
+    "lifecycle:transition",
+    "time:timestamp",
+    "case:concept:name",
+    "OfferID",
+    "Selected",
+    "Accepted"
+  ],
+  "discrete_numeric_columns":[
+    
+  ]
+}

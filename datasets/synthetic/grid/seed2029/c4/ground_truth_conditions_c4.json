@@ -1,0 +1,95 @@
+{
+  "description": "Planted activation conditions of the synthetic taxation logs with complexity 4 (distinct predicates per constraint). A constraint is activated if at least one rule holds; a rule holds if all of its predicates hold.",
+  "constraints": {
+    "C1": {
+      "rules": {
+        "T1": [
+          {
+            "attribute": "case:ItemName",
+            "operator": "in",
+            "value": [
+              "alcohol",
+              "tobacco",
+              "perfume",
+              "wine",
+              "cigarettes"
+            ]
+          },
+          {
+            "attribute": "case:Origin",
+            "operator": "==",
+            "value": "Non-EU"
+          }
+        ],
+        "T2": [
+          {
+            "attribute": "case:ItemValue",
+            "operator": ">",
+            "value": 150
+          },
+          {
+            "attribute": "case:Origin",
+            "operator": "==",
+            "value": "Non-EU"
+          }
+        ],
+        "T3": [
+          {
+            "attribute": "case:ItemType",
+            "operator": "==",
+            "value": "electronics"
+          },
+          {
+            "attribute": "case:Origin",
+            "operator": "==",
+            "value": "Non-EU"
+          }
+        ]
+      }
+    },
+    "C2": {
+      "rules": {
+        "I1": [
+          {
+            "attribute": "case:RiskLevel",
+            "operator": "in",
+            "value": [
+              "high",
+              "medium"
+            ]
+          }
+        ],
+        "I2": [
+          {
+            "attribute": "case:ItemName",
+            "operator": "in",
+            "value": [
+              "alcohol",
+              "tobacco",
+              "perfume",
+              "wine",
+              "cigarettes"
+            ]
+          },
+          {
+            "attribute": "case:Origin",
+            "operator": "==",
+            "value": "Non-EU"
+          }
+        ],
+        "I3": [
+          {
+            "attribute": "case:ItemType",
+            "operator": "==",
+            "value": "textile"
+          },
+          {
+            "attribute": "case:Origin",
+            "operator": "==",
+            "value": "Non-EU"
+          }
+        ]
+      }
+    }
+  }
+}

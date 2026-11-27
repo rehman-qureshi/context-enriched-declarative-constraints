@@ -1,0 +1,7 @@
+dataset,constraint,description,variant,rules,predicates,distinct_predicates,attributes,size,total_cases,base_cases,activated,satisfied,violated,support,coverage,reduction
+event_log_taxation,C1,"AlternateResponse({Receive Goods}, {Add Tariff})",none,0,0,0,0,,1000,1000,1000,500,500,0.5,1.0,
+event_log_taxation,C1,"AlternateResponse({Receive Goods}, {Add Tariff})",activation_conditions,20,49,22,3,94.0,1000,1000,500,500,0,1.0,0.5,
+event_log_taxation,C1,"AlternateResponse({Receive Goods}, {Add Tariff})",activation_conditions_reduced,20,49,22,3,94.0,1000,1000,500,500,0,1.0,0.5,0.0
+event_log_taxation,C2,"AlternateResponse({Conduct Risk Assessment}, {Inspect Goods})",none,0,0,0,0,,1000,1000,1000,500,500,0.5,1.0,
+event_log_taxation,C2,"AlternateResponse({Conduct Risk Assessment}, {Inspect Goods})",activation_conditions,10,26,12,3,51.0,1000,1000,500,500,0,1.0,0.5,
+event_log_taxation,C2,"AlternateResponse({Conduct Risk Assessment}, {Inspect Goods})",activation_conditions_reduced,10,26,12,3,51.0,1000,1000,500,500,0,1.0,0.5,0.0

@@ -1,0 +1,47 @@
+Constraint ID,Constraint,Support,Count (Activation Conditions),Activation Conditions,Shapley Contributions (Share of Outcome Entropy),Explained by All Attributes (%),Kept Attributes,Count (Reduced Activation Conditions),Reduced Activation Conditions
+C5,"AlternatePrecedence({O_Accepted, O_Sent (mail and online), O_Cancelled}, {O_Cancelled}) ",0.9513,42,"1. case:LoanGoal == 'Car' AND NumberOfTerms > 12 AND MonthlyCost <= 410 AND CreditScore <= 990 AND case:RequestedAmount <= 1000 AND OfferedAmount <= 25000
+; 2. case:LoanGoal == 'Car' AND NumberOfTerms > 12 AND MonthlyCost <= 410 AND CreditScore <= 990 AND case:RequestedAmount > 1000 AND FirstWithdrawalAmount <= 11700
+; 3. case:LoanGoal == 'Car' AND NumberOfTerms > 12 AND MonthlyCost <= 410 AND CreditScore <= 990 AND case:RequestedAmount > 1000 AND FirstWithdrawalAmount > 11700
+; 4. case:LoanGoal == 'Car' AND NumberOfTerms > 12 AND MonthlyCost <= 410 AND CreditScore > 990
+; 5. case:LoanGoal == 'Car' AND NumberOfTerms > 12 AND MonthlyCost > 410 AND OfferedAmount <= 7000
+; 6. case:LoanGoal == 'Car' AND NumberOfTerms > 12 AND MonthlyCost > 410 AND OfferedAmount > 7000 AND FirstWithdrawalAmount > 25500
+; 7. case:LoanGoal == 'Unknown' AND NumberOfTerms <= 125 AND MonthlyCost <= 70
+; 8. case:LoanGoal == 'Unknown' AND NumberOfTerms <= 125 AND MonthlyCost > 70 AND OfferedAmount <= 46000 AND FirstWithdrawalAmount <= 37000 AND CreditScore > 0
+; 9. case:LoanGoal == 'Unknown' AND NumberOfTerms <= 125 AND MonthlyCost > 70 AND OfferedAmount <= 46000 AND FirstWithdrawalAmount > 37000
+; 10. case:LoanGoal == 'Unknown' AND NumberOfTerms > 125 AND MonthlyCost > 350
+; 11. case:LoanGoal == 'Existing loan takeover' AND CreditScore <= 0 AND MonthlyCost <= 230 AND OfferedAmount <= 10000 AND NumberOfTerms <= 120 AND case:RequestedAmount <= 10000
+; 12. case:LoanGoal == 'Existing loan takeover' AND CreditScore <= 0 AND MonthlyCost > 230 AND OfferedAmount <= 33000 AND case:RequestedAmount <= 8400
+; 13. case:LoanGoal == 'Existing loan takeover' AND CreditScore <= 0 AND MonthlyCost > 230 AND OfferedAmount <= 33000 AND case:RequestedAmount > 8400 AND case:ApplicationType == 'New credit'
+; 14. case:LoanGoal == 'Existing loan takeover' AND CreditScore <= 0 AND MonthlyCost > 230 AND OfferedAmount <= 33000 AND case:RequestedAmount > 8400 AND case:ApplicationType == 'Limit raise'
+; 15. case:LoanGoal == 'Existing loan takeover' AND CreditScore <= 0 AND MonthlyCost > 230 AND OfferedAmount > 33000 AND NumberOfTerms > 80 AND case:RequestedAmount > 39000
+; 16. case:LoanGoal == 'Existing loan takeover' AND CreditScore > 0
+; 17. case:LoanGoal == 'Remaining debt home' AND CreditScore <= 0 AND FirstWithdrawalAmount <= 4000
+; 18. case:LoanGoal == 'Remaining debt home' AND CreditScore > 0
+; 19. case:LoanGoal == 'Home improvement' AND CreditScore <= 0 AND NumberOfTerms <= 48 AND MonthlyCost <= 199
+; 20. case:LoanGoal == 'Home improvement' AND CreditScore <= 0 AND NumberOfTerms <= 48 AND MonthlyCost > 199 AND FirstWithdrawalAmount > 32000
+; 21. case:LoanGoal == 'Home improvement' AND CreditScore <= 0 AND NumberOfTerms > 48 AND MonthlyCost <= 360 AND FirstWithdrawalAmount <= 5000 AND OfferedAmount <= 20000
+; 22. case:LoanGoal == 'Home improvement' AND CreditScore <= 0 AND NumberOfTerms > 48 AND MonthlyCost <= 360 AND FirstWithdrawalAmount > 5000 AND OfferedAmount <= 34000
+; 23. case:LoanGoal == 'Home improvement' AND CreditScore <= 0 AND NumberOfTerms > 48 AND MonthlyCost > 360 AND OfferedAmount <= 37000 AND FirstWithdrawalAmount <= 15000
+; 24. case:LoanGoal == 'Home improvement' AND CreditScore <= 0 AND NumberOfTerms > 48 AND MonthlyCost > 360 AND OfferedAmount <= 37000 AND FirstWithdrawalAmount > 15000
+; 25. case:LoanGoal == 'Home improvement' AND CreditScore <= 0 AND NumberOfTerms > 48 AND MonthlyCost > 360 AND OfferedAmount > 37000 AND case:ApplicationType == 'New credit'
+; 26. case:LoanGoal == 'Home improvement' AND CreditScore > 0
+; 27. case:LoanGoal == 'Tax payments'
+; 28. case:LoanGoal == 'Not speficied' AND CreditScore <= 0 AND FirstWithdrawalAmount <= 5000 AND case:RequestedAmount <= 20000 AND OfferedAmount > 10000 AND NumberOfTerms <= 120
+; 29. case:LoanGoal == 'Not speficied' AND CreditScore <= 0 AND FirstWithdrawalAmount <= 5000 AND case:RequestedAmount <= 20000 AND OfferedAmount > 10000 AND NumberOfTerms > 120
+; 30. case:LoanGoal == 'Not speficied' AND CreditScore <= 0 AND FirstWithdrawalAmount > 5000 AND NumberOfTerms <= 45
+; 31. case:LoanGoal == 'Not speficied' AND CreditScore <= 0 AND FirstWithdrawalAmount > 5000 AND NumberOfTerms > 45 AND case:RequestedAmount > 55000
+; 32. case:LoanGoal == 'Not speficied' AND CreditScore > 0
+; 33. case:LoanGoal == 'Extra spending limit' AND NumberOfTerms <= 100 AND MonthlyCost <= 200 AND OfferedAmount > 8000
+; 34. case:LoanGoal == 'Extra spending limit' AND NumberOfTerms > 100 AND MonthlyCost > 110
+; 35. case:LoanGoal == 'Other, see explanation' AND case:RequestedAmount <= 45000 AND MonthlyCost <= 470 AND case:ApplicationType == 'New credit' AND FirstWithdrawalAmount <= 0 AND NumberOfTerms <= 37
+; 36. case:LoanGoal == 'Other, see explanation' AND case:RequestedAmount <= 45000 AND MonthlyCost <= 470 AND case:ApplicationType == 'New credit' AND FirstWithdrawalAmount > 0 AND OfferedAmount <= 24000
+; 37. case:LoanGoal == 'Other, see explanation' AND case:RequestedAmount <= 45000 AND MonthlyCost <= 470 AND case:ApplicationType == 'Limit raise'
+; 38. case:LoanGoal == 'Other, see explanation' AND case:RequestedAmount <= 45000 AND MonthlyCost > 470 AND FirstWithdrawalAmount > 28000
+; 39. case:LoanGoal == 'Other, see explanation' AND case:RequestedAmount > 45000
+; 40. case:LoanGoal == 'Caravan / Camper' AND NumberOfTerms <= 125 AND CreditScore > 0
+; 41. case:LoanGoal == 'Caravan / Camper' AND NumberOfTerms > 125
+; 42. case:LoanGoal == 'Boat'
+",case:LoanGoal: 0.69%; case:ApplicationType: 0.0%; case:RequestedAmount: 0.0%; FirstWithdrawalAmount: 0.0%; NumberOfTerms: 0.0%; MonthlyCost: 0.0%; CreditScore: 0.0%; OfferedAmount: 0.0%,0.69,none (no context of applicability found),0,
+
+Note: Only constraints with Support less than 0.98 are included in this report.
+"Attribute selection for the reduced activation conditions: {'method': 'relative', 'threshold': 5.0, 'min_explained': 2.0}"

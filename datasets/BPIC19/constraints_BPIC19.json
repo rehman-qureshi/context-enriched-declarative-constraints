@@ -68,5 +68,26 @@
       "source": ["Remove Payment Block","Vendor creates invoice","Record Goods Receipt","Record Invoice Receipt"],
       "target":["Clear Invoice"]
     }
+  ],
+  "irrelevant_columns": [
+    "concept:name",
+    "time:timestamp",
+    "case:concept:name",
+    "case:Item Category",
+    "User",
+    "case:GR-Based Inv. Verif.",
+    "case:Goods Receipt",
+    "case:Document Type",
+    "case:Name",
+    "case:Vendor",
+    "case:Source",
+    "org:resource",
+    "case:Purch. Doc. Category name",
+    "case:Purchasing Document",
+    "case:Company"
+],
+  "discrete_numeric_columns": [
+    
   ]
+
 }

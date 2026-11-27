@@ -50,3 +50,14 @@ Desktop.ini
 
 #Ignore all .pdf files
 *.pdf
+
+# keep experiment results, although csv/pdf/png are ignored above
+!experimental_results/**/*.csv
+!experimental_results/**/*.pdf
+!experimental_results/**/*.png
+
+# working output and intermediate files
+output/
+*_rerun.json
+datasets/BPIC19/constraints_conditions_BPIC19_mpdeclare.json
+datasets/BPIC19/constraints_conditions_BPIC19_mpdeclare_tree.json

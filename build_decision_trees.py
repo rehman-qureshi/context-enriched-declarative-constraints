@@ -6,11 +6,12 @@
 # Added Graphviz visualization
 
 import math
+import numpy as np
 import pandas as pd
 from collections import Counter
 from graphviz import Digraph
 import html
-
+import os
 # -----------------------------
 # Calculate Entropy and Information Gain
 def entropy(labels):
@@ -36,6 +37,50 @@ def information_gain(parent_labels, subsets):
         weighted_entropy += (len(subset) / total) * entropy(subset)
     return parent_entropy - weighted_entropy
 # -----------------------------
+def best_threshold_positions(values, labels, sorted_vals, tolerance=1e-9):
+    """Return the positions i for which splitting between sorted_vals[i] and sorted_vals[i + 1]
+    has the highest information gain (up to the tolerance), in ascending order.
+
+    All splits are evaluated at once with cumulative class counts per distinct value.
+    """
+    numeric = pd.to_numeric(values, errors="coerce").to_numpy(dtype=float)
+    present = ~np.isnan(numeric)
+    positions = np.searchsorted(np.asarray(sorted_vals, dtype=float), numeric[present])
+    classes = pd.factorize(labels)[0][present]
+
+    counts = np.zeros((len(sorted_vals), classes.max() + 1))
+    np.add.at(counts, (positions, classes), 1)
+    left = counts.cumsum(axis=0)
+    right = left[-1] - left
+    left, right = left[:-1], right[:-1]
+
+    def weighted_entropy(class_counts):
+        sizes = class_counts.sum(axis=1, keepdims=True)
+        p = class_counts / sizes
+        return -(class_counts * np.log2(np.where(p > 0, p, 1))).sum(axis=1)
+
+    # The lowest weighted entropy is the highest information gain
+    remaining = (weighted_entropy(left) + weighted_entropy(right)) / len(values)
+    return np.flatnonzero(remaining <= remaining.min() + tolerance)
+# -----------------------------
+def integer_thresholds(lower, upper):
+    """Return the integer thresholds to evaluate for a split between two neighbouring values.
+
+    Every integer t with lower <= t < upper splits the cases exactly like the midpoint. Among
+    these, the roundest one is used (a multiple of 1000, 500, 100, 50, 10, 5, or else any integer),
+    because thresholds in business rules are usually round numbers. The step is at most half of
+    the lower value, so that the threshold stays close to the data. Only if no integer lies in
+    [lower, upper), the two nearest integers are returned; their splits differ slightly from the
+    midpoint split and are evaluated with their own information gain.
+    """
+    for step in (1000, 500, 100, 50, 10, 5, 1):
+        if step > 1 and step > abs(lower) / 2:
+            continue
+        t = math.ceil(lower / step) * step
+        if t < upper:
+            return [int(t)]
+    return [int(math.floor(lower)), int(math.ceil(upper))]
+# -----------------------------
 # Decision Tree Node Class
 # -----------------------------
 class Node:
@@ -55,9 +100,13 @@ class Node:
 
         labels = data.iloc[:, -1].tolist()
         if not labels:
+            # Ensure attributes exist even when there is no data for this node
+            self.entropy = 0.0
+            self.samples = 0
             self.is_leaf = True
             self.label = None
             return
+
         self.entropy = entropy(labels)
         self.samples = len(labels)
 
@@ -74,7 +123,8 @@ class Node:
         best_subsets = None
 
         for attr in attributes:
-            if data[attr].dtype == 'object':  # Categorical
+            #if data[attr].dtype == 'object':  # Categorical
+            if not pd.api.types.is_numeric_dtype(data[attr]):  # Categorical (works for object and pandas 3 string dtype)
                 unique_vals = data[attr].unique()
                 subsets = [data[data[attr] == val][data.columns[-1]].tolist() for val in unique_vals]
                 if any(len(s) == 0 for s in subsets):
@@ -95,18 +145,19 @@ class Node:
                 )
                 if len(sorted_vals) <= 1:
                     continue
-                for i in range(len(sorted_vals) - 1):
-                    thresh = (sorted_vals[i] + sorted_vals[i + 1]) / 2
-                    left = data[data[attr] <= thresh][data.columns[-1]].tolist()
-                    right = data[data[attr] > thresh][data.columns[-1]].tolist()
-                    if len(left) == 0 or len(right) == 0:
-                        continue
-                    ig = information_gain(labels, [left, right])
-                    if ig > best_ig:
-                        best_ig = ig
-                        best_attr = attr
-                        best_thresh = thresh
-                        best_subsets = [left, right]
+                # Only the thresholds that may have the highest information gain are evaluated exactly
+                for i in best_threshold_positions(data[attr], data.iloc[:, -1], sorted_vals):
+                    for thresh in integer_thresholds(sorted_vals[i], sorted_vals[i + 1]):
+                        left = data[data[attr] <= thresh][data.columns[-1]].tolist()
+                        right = data[data[attr] > thresh][data.columns[-1]].tolist()
+                        if len(left) == 0 or len(right) == 0:
+                            continue
+                        ig = information_gain(labels, [left, right])
+                        if ig > best_ig:
+                            best_ig = ig
+                            best_attr = attr
+                            best_thresh = thresh
+                            best_subsets = [left, right]
 
         if best_attr is None:
             self.is_leaf = True
@@ -124,10 +175,7 @@ class Node:
                 subset_data = data[data[best_attr] == val]
                 self.children[val] = Node(subset_data, remaining_attrs, depth + 1, max_depth, min_samples)
         else:  # Numeric
-            # Tranform decimal threshold to integer if possible for better readability 
-            if isinstance(best_thresh, float):
-                best_thresh = math.ceil(best_thresh)
-
+            # The threshold is already a natural number (see integer_thresholds)
             left_data = data[data[best_attr] <= best_thresh]
             right_data = data[data[best_attr] > best_thresh]
             self.children['<=' + str(best_thresh)] = Node(left_data, remaining_attrs, depth + 1, max_depth, min_samples)
@@ -192,7 +240,9 @@ class Node:
 #------------------------------
 def collect_satisfied_paths(node, path, results):
     if node.is_leaf:
-        if node.label == "Satisfied":
+        # Check if the leaf node is labeled "Satisfied" and has more than 10 samples
+        #if node.label == "Satisfied" and node.samples>10:
+        if node.label == "Satisfied":    
             results.append(list(path))
         return
 
@@ -203,6 +253,7 @@ def collect_satisfied_paths(node, path, results):
 def format_path_as_condition(path):
         conditions = []
         for attribute, edge_label in path:
+            #if attribute is None or attribute in ["Cumulative net worth (EUR)","case:Spend classification text","case:Spend area text"]:
             if attribute is None:
                 continue
 
@@ -216,7 +267,7 @@ def format_path_as_condition(path):
 
         return " AND ".join(conditions) if conditions else "root"
 #------------------------------
-def build_decision_trees_function(constraint_id,prepared_df):
+def build_decision_trees_function(constraint_id,prepared_df,discrete_numeric_columns):
     
     print("Building decision trees based on event logs and constraints...")
     # Placeholder for decision tree building logic
@@ -227,7 +278,7 @@ def build_decision_trees_function(constraint_id,prepared_df):
     print("Root Entropy H(S):", round(entropy(labels), 4))
     # Build Decision Tree
     print("\nBuilding Decision Tree, please wait...")
-    root = Node(prepared_df, attributes, max_depth=5, min_samples=10)  # Adjust parameters as needed
+    root = Node(prepared_df,attributes, max_depth=6, min_samples=10)  # Adjust parameters as needed
 
     print("\nDecision Tree Structure:")
     root.print_tree()
@@ -244,8 +295,13 @@ def build_decision_trees_function(constraint_id,prepared_df):
     root.build_graphviz(dot)
 
     # Export locally as PDF
-    dot.render(f"{constraint_id}-decision-tree", format="pdf", cleanup=True)
-    print(f"Visualization saved as '{constraint_id}-decision-tree.pdf'")
+    # Create output folder if it does not exist
+    output_dir = "output"
+    os.makedirs(output_dir, exist_ok=True)
+    filename=f"{constraint_id}-decision-tree"
+    filepath=os.path.join(output_dir,filename)
+    dot.render(filepath, format="pdf", cleanup=True)
+    print(f"Visualization saved as '{filepath}.pdf'")
     
     # Extract the  each unique path from the root node to the leaf node where label is "Satisfied" and then return it as the activation condition
     satisfied_paths = []

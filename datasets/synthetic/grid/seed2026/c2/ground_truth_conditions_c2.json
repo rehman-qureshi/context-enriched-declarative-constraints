@@ -1,0 +1,40 @@
+{
+  "description": "Planted activation conditions of the synthetic taxation logs with complexity 2 (distinct predicates per constraint). A constraint is activated if at least one rule holds; a rule holds if all of its predicates hold.",
+  "constraints": {
+    "C1": {
+      "rules": {
+        "T2": [
+          {
+            "attribute": "case:Origin",
+            "operator": "==",
+            "value": "Non-EU"
+          },
+          {
+            "attribute": "case:ItemValue",
+            "operator": ">",
+            "value": 150
+          }
+        ]
+      }
+    },
+    "C2": {
+      "rules": {
+        "I1": [
+          {
+            "attribute": "case:RiskLevel",
+            "operator": "in",
+            "value": [
+              "high",
+              "medium"
+            ]
+          },
+          {
+            "attribute": "case:Origin",
+            "operator": "==",
+            "value": "Non-EU"
+          }
+        ]
+      }
+    }
+  }
+}

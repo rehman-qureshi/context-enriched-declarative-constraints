@@ -1,0 +1,141 @@
+{
+  "constraints": [
+    {
+      "id": "C1",
+      "template": "AlternateResponse",
+      "type": "Binary",
+      "source": [
+        "Receive Goods"
+      ],
+      "target": [
+        "Add Tariff"
+      ],
+      "activation_conditions": [
+        "case:Origin == 'Non-EU' AND case:ItemName == 't-shirt' AND case:ItemValue > 150",
+        "case:Origin == 'Non-EU' AND case:ItemName == 'kettle' AND case:ItemValue > 150",
+        "case:Origin == 'Non-EU' AND case:ItemName == 'dustbin' AND case:ItemValue > 150",
+        "case:Origin == 'Non-EU' AND case:ItemName == 'coffee-table' AND case:ItemValue > 150",
+        "case:Origin == 'Non-EU' AND case:ItemName == 'chair' AND case:ItemValue > 150",
+        "case:Origin == 'Non-EU' AND case:ItemName == 'scarf' AND case:ItemValue > 150",
+        "case:Origin == 'Non-EU' AND case:ItemName == 'bookshelf' AND case:ItemValue > 150",
+        "case:Origin == 'Non-EU' AND case:ItemName == 'desk' AND case:ItemValue > 150",
+        "case:Origin == 'Non-EU' AND case:ItemName == 'jacket' AND case:ItemValue > 150",
+        "case:Origin == 'Non-EU' AND case:ItemName == 'presenter'",
+        "case:Origin == 'Non-EU' AND case:ItemName == 'cigarettes'",
+        "case:Origin == 'Non-EU' AND case:ItemName == 'printer'",
+        "case:Origin == 'Non-EU' AND case:ItemName == 'perfume'",
+        "case:Origin == 'Non-EU' AND case:ItemName == 'wine'",
+        "case:Origin == 'Non-EU' AND case:ItemName == 'calculator'",
+        "case:Origin == 'Non-EU' AND case:ItemName == 'alcohol'",
+        "case:Origin == 'Non-EU' AND case:ItemName == 'tobacco'",
+        "case:Origin == 'Non-EU' AND case:ItemName == 'headset'",
+        "case:Origin == 'Non-EU' AND case:ItemName == 'laptop'",
+        "case:Origin == 'Non-EU' AND case:ItemName == 'smartphone'"
+      ],
+      "activation_conditions_reduced": [
+        "case:Origin == 'Non-EU' AND case:ItemName == 't-shirt' AND case:ItemValue > 150",
+        "case:Origin == 'Non-EU' AND case:ItemName == 'kettle' AND case:ItemValue > 150",
+        "case:Origin == 'Non-EU' AND case:ItemName == 'dustbin' AND case:ItemValue > 150",
+        "case:Origin == 'Non-EU' AND case:ItemName == 'coffee-table' AND case:ItemValue > 150",
+        "case:Origin == 'Non-EU' AND case:ItemName == 'chair' AND case:ItemValue > 150",
+        "case:Origin == 'Non-EU' AND case:ItemName == 'scarf' AND case:ItemValue > 150",
+        "case:Origin == 'Non-EU' AND case:ItemName == 'bookshelf' AND case:ItemValue > 150",
+        "case:Origin == 'Non-EU' AND case:ItemName == 'desk' AND case:ItemValue > 150",
+        "case:Origin == 'Non-EU' AND case:ItemName == 'jacket' AND case:ItemValue > 150",
+        "case:Origin == 'Non-EU' AND case:ItemName == 'presenter'",
+        "case:Origin == 'Non-EU' AND case:ItemName == 'cigarettes'",
+        "case:Origin == 'Non-EU' AND case:ItemName == 'printer'",
+        "case:Origin == 'Non-EU' AND case:ItemName == 'perfume'",
+        "case:Origin == 'Non-EU' AND case:ItemName == 'wine'",
+        "case:Origin == 'Non-EU' AND case:ItemName == 'calculator'",
+        "case:Origin == 'Non-EU' AND case:ItemName == 'alcohol'",
+        "case:Origin == 'Non-EU' AND case:ItemName == 'tobacco'",
+        "case:Origin == 'Non-EU' AND case:ItemName == 'headset'",
+        "case:Origin == 'Non-EU' AND case:ItemName == 'laptop'",
+        "case:Origin == 'Non-EU' AND case:ItemName == 'smartphone'"
+      ],
+      "kept_attributes": [
+        "case:Origin",
+        "case:ItemType",
+        "case:ItemValue",
+        "case:ItemName"
+      ],
+      "shapley_contributions": {
+        "case:Origin": 65.64,
+        "case:ItemType": 8.54,
+        "case:ItemValue": 5.44,
+        "case:ItemName": 4.41,
+        "case:RiskLevel": 1.01,
+        "case:GrossWeightKg": 0.95,
+        "case:CustomsBroker": 0.02,
+        "case:Destination": 0.0
+      },
+      "support": 0.5
+    },
+    {
+      "id": "C2",
+      "template": "AlternateResponse",
+      "type": "Binary",
+      "source": [
+        "Conduct Risk Assessment"
+      ],
+      "target": [
+        "Inspect Goods"
+      ],
+      "activation_conditions": [
+        "case:RiskLevel == 'low' AND case:ItemName == 'cigarettes' AND case:Origin == 'Non-EU'",
+        "case:RiskLevel == 'low' AND case:ItemName == 'alcohol' AND case:Origin == 'Non-EU'",
+        "case:RiskLevel == 'low' AND case:ItemName == 't-shirt' AND case:Origin == 'Non-EU'",
+        "case:RiskLevel == 'low' AND case:ItemName == 'tobacco' AND case:Origin == 'Non-EU'",
+        "case:RiskLevel == 'low' AND case:ItemName == 'wine' AND case:Origin == 'Non-EU'",
+        "case:RiskLevel == 'low' AND case:ItemName == 'jacket' AND case:Origin == 'Non-EU'",
+        "case:RiskLevel == 'low' AND case:ItemName == 'scarf' AND case:Origin == 'Non-EU'",
+        "case:RiskLevel == 'low' AND case:ItemName == 'perfume' AND case:Origin == 'Non-EU'",
+        "case:RiskLevel == 'high'",
+        "case:RiskLevel == 'medium'"
+      ],
+      "activation_conditions_reduced": [
+        "case:RiskLevel == 'low' AND case:ItemName == 'cigarettes' AND case:Origin == 'Non-EU'",
+        "case:RiskLevel == 'low' AND case:ItemName == 'alcohol' AND case:Origin == 'Non-EU'",
+        "case:RiskLevel == 'low' AND case:ItemName == 't-shirt' AND case:Origin == 'Non-EU'",
+        "case:RiskLevel == 'low' AND case:ItemName == 'tobacco' AND case:Origin == 'Non-EU'",
+        "case:RiskLevel == 'low' AND case:ItemName == 'wine' AND case:Origin == 'Non-EU'",
+        "case:RiskLevel == 'low' AND case:ItemName == 'jacket' AND case:Origin == 'Non-EU'",
+        "case:RiskLevel == 'low' AND case:ItemName == 'scarf' AND case:Origin == 'Non-EU'",
+        "case:RiskLevel == 'low' AND case:ItemName == 'perfume' AND case:Origin == 'Non-EU'",
+        "case:RiskLevel == 'high'",
+        "case:RiskLevel == 'medium'"
+      ],
+      "kept_attributes": [
+        "case:RiskLevel",
+        "case:Origin",
+        "case:ItemType",
+        "case:ItemName"
+      ],
+      "shapley_contributions": {
+        "case:RiskLevel": 57.45,
+        "case:Origin": 24.75,
+        "case:ItemType": 8.5,
+        "case:ItemName": 5.79,
+        "case:GrossWeightKg": 0.28,
+        "case:ItemValue": 0.13,
+        "case:Destination": 0.0,
+        "case:CustomsBroker": 0.0
+      },
+      "support": 0.5
+    }
+  ],
+  "irrelevant_columns": [
+    "concept:name",
+    "time:timestamp",
+    "org:resource",
+    "org:role",
+    "case:concept:name"
+  ],
+  "discrete_numeric_columns": [],
+  "attribute_selection": {
+    "method": "relative",
+    "threshold": 5.0,
+    "min_explained": 2.0
+  }
+}

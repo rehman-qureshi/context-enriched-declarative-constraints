@@ -1,25 +1,12 @@
 #---------------------------------------------
-IRRELEVANT_COLUMNS = [
-    "concept:name",
-    "time:timestamp",
-    "case:concept:name",
-    "case:Item Category",
-    "User",
-    "case:GR-Based Inv. Verif.",
-    "case:Goods Receipt",
-    "case:Document Type",
-    "case:Name",
-    "case:Vendor",
-    "case:Source",
-    "org:resource",
-    "case:Purch. Doc. Category name",
-    "case:Purchasing Document",
-    "case:Company",
-]
-def drop_irrelevant_columns_hardcoded(df):
-    columns_to_drop = [col for col in IRRELEVANT_COLUMNS if col in df.columns]
+def drop_irrelevant_columns_hardcoded(df,irrelevant_columns):
+    columns_to_drop = [col for col in irrelevant_columns if col in df.columns]
     return df.drop(columns=columns_to_drop)
 #----------------------------------------------
+def drop_highest_contribution_feature(df,highest_contribution_columns):
+      columns_to_drop = [col for col in highest_contribution_columns if col in df.columns]
+      return df.drop(columns=columns_to_drop)
+#---------------------------------------------
 def drop_irrelevant_columns_logically(df):
     """
     Drop columns that are not useful for analysis.

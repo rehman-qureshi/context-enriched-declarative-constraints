@@ -1,0 +1,38 @@
+{
+  "description": "True activation rules of the synthetic taxation logs (event_log_taxation.csv, event_log_taxation_noise05.csv). A constraint is activated if at least one of its rules holds; a rule holds if all of its predicates hold.",
+  "constraints": {
+    "C1": {
+      "template": "AlternateResponse(Receive Goods, Add Tariff)",
+      "rules": {
+        "T1": [
+          {"attribute": "case:ItemName", "operator": "in", "value": ["alcohol", "tobacco", "perfume", "wine", "cigarettes"]},
+          {"attribute": "case:Origin", "operator": "==", "value": "Non-EU"}
+        ],
+        "T2": [
+          {"attribute": "case:ItemValue", "operator": ">", "value": 150},
+          {"attribute": "case:Origin", "operator": "==", "value": "Non-EU"}
+        ],
+        "T3": [
+          {"attribute": "case:ItemType", "operator": "==", "value": "electronics"},
+          {"attribute": "case:Origin", "operator": "==", "value": "Non-EU"}
+        ]
+      }
+    },
+    "C2": {
+      "template": "AlternateResponse(Conduct Risk Assessment, Inspect Goods)",
+      "rules": {
+        "I1": [
+          {"attribute": "case:RiskLevel", "operator": "in", "value": ["high", "medium"]}
+        ],
+        "I2": [
+          {"attribute": "case:ItemName", "operator": "in", "value": ["alcohol", "tobacco", "perfume", "wine", "cigarettes"]},
+          {"attribute": "case:Origin", "operator": "==", "value": "Non-EU"}
+        ],
+        "I3": [
+          {"attribute": "case:ItemType", "operator": "==", "value": "textile"},
+          {"attribute": "case:Origin", "operator": "==", "value": "Non-EU"}
+        ]
+      }
+    }
+  }
+}
