@@ -24,12 +24,12 @@ Zenodo and place them as shown below:
 - Real-life logs (BPIC19 and BPIC17 offer log, as used in the paper): <ZENODO_LINK_REAL_LOGS_TBA>
 - Synthetic customs logs (clean and 5 % noise) with ground truth: <ZENODO_LINK_SYNTHETIC_TBA>
 
-The original BPIC logs are published on 4TU.ResearchData: BPIC 2019 (<10.4121/uuid:d06aff4b-79f0-45e6-8ec8-e19730c248f1>) and
-BPIC 2017 (<10.4121/12705737>).
+The original BPIC logs are published on 4TU.ResearchData: [BPIC 2019](https://data.4tu.nl/articles/dataset/BPI_Challenge_2019/12715853/1) and
+[BPIC 2017](https://data.4tu.nl/articles/dataset/BPI_Challenge_2017/12696884).
 
 ```
 datasets/
-  BPIC19/     event_log_BPIC19.csv (or .xes), constraints_BPIC19.json, constraints_conditions_BPIC19.json
+  BPIC19/     event_log_BPIC19.csv, constraints_BPIC19.json, constraints_conditions_BPIC19.json
   BPIC17/     event_log_BPIC17_offer.csv, constraints_BPIC17_offer.json, constraints_conditions_BPIC17_offer.json
   synthetic/  event_log_taxation.csv, event_log_taxation_noise05.csv, ground_truth_taxation.csv,
               ground_truth_conditions_taxation.json, constraints_taxation.json, constraints_conditions_*.json
