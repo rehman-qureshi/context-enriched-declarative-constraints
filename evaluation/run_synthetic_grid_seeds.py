@@ -27,9 +27,9 @@ from generate_synthetic_grid import generate
 from run_synthetic_grid import run_grid
 import evaluation_measures as em
 
-VARIANTS = {"activation_conditions_mpdeclare_unpruned": "Baseline, unpruned",
-            "activation_conditions_mpdeclare": "Baseline, pruned",
-            "activation_conditions": "Without reduction", "activation_conditions_reduced": "With reduction"}
+VARIANTS = {"activation_conditions_mpdeclare_unpruned": "Baseline (unpruned)",
+            "activation_conditions_mpdeclare": "Baseline (pruned)",
+            "activation_conditions": "Ours w/o reduction", "activation_conditions_reduced": "Ours w/ reduction"}
 SHORT = {"activation_conditions_mpdeclare_unpruned": "B-unpr.", "activation_conditions_mpdeclare": "B-pr.",
          "activation_conditions": "w/o red.", "activation_conditions_reduced": "w/ red."}
 MEASURES = ["pred_f1", "pred_precision", "pred_recall", "size", "size_tree", "size_normalised", "reduction", "support"]
@@ -123,17 +123,19 @@ def latex_table(summary, seeds):
 
 FACTORS = [("Distractors", "distractors", ""), ("Noise", "noise", r"\,\%"), ("Predicates", "complexity", "")]
 PRF = ["pred_precision", "pred_recall", "pred_f1"]
+SIZE = ["size_normalised"]  # normalised size of the activation conditions (see normalised_size.py)
 
 
 def factor_summary(results):
     """P/R/F1 per variant overall and per level of each factor: mean of C1 and C2 and of all other cells per seed,
     then mean and standard deviation over the seeds."""
     rows = results[results["variant"].isin(VARIANTS)]
+    measures = PRF + [m for m in SIZE if m in rows.columns]
     out = []
     for label, column, _ in [("Overall", None, "")] + FACTORS:
         keys = ["seed", "variant"] + ([column] if column else [])
-        per_seed = rows.groupby(keys)[PRF].mean().reset_index()
-        stats = per_seed.groupby(["variant"] + ([column] if column else []))[PRF].agg(["mean", "std"])
+        per_seed = rows.groupby(keys)[measures].mean().reset_index()
+        stats = per_seed.groupby(["variant"] + ([column] if column else []))[measures].agg(["mean", "std"])
         stats.columns = [f"{m}_{s}" for m, s in stats.columns]
         stats = stats.reset_index().rename(columns={column: "level"} if column else {})
         stats.insert(0, "factor", label)
@@ -144,33 +146,41 @@ def factor_summary(results):
 
 
 def factor_table(factors, seeds):
-    """LaTeX table: one row per variant with overall P/R/F1 and F1 per level of each factor."""
+    """LaTeX table: one row per variant with overall P/R/F1 and size, and F1 per level of each factor."""
     variants = [v for v in VARIANTS if v in set(factors.variant)]
     max_sd = factors[[f"{m}_std" for m in PRF]].max().max()
+    with_size = "size_normalised_mean" in factors.columns
+    overall_columns = ["P", "R", "F1"] + (["Size"] if with_size else [])
+    n_overall = len(overall_columns)
     groups = [(label, sorted(factors[factors.factor == label].level.unique()), unit) for label, _, unit in FACTORS]
     n_levels = [len(levels) for _, levels, _ in groups]
-    header = ["Variant", "P", "R", "F1"] + [f"{level}" for _, levels, _ in groups for level in levels]
-    spans, start = [], 5
+    header = ["Variant"] + overall_columns + [f"{level}" for _, levels, _ in groups for level in levels]
+    spans, start = [], 2 + n_overall
     for (label, levels, unit), n in zip(groups, n_levels):
         spans.append((label + (" (\\%)" if unit else ""), start, start + n - 1))
         start += n
     lines = [r"\begin{table}[t]", r"\centering",
              rf"\caption{{Predicate-level precision (P), recall (R), and F1 on the synthetic logs, overall and F1 per level "
              rf"of each factor (means over both constraints, all other factor levels, and {seeds} seeds; standard "
-             rf"deviation over seeds $\leq$ {max_sd:.2f}). F1 is averaged per run.}}",
+             rf"deviation over seeds $\leq$ {max_sd:.2f}). F1 is averaged per run."
+             + (" Size: normalised size of the activation conditions (see Section~5.3)." if with_size else "") + "}",
              r"\label{tab:synthetic-results}", r"\setlength{\tabcolsep}{2.5pt}",
-             r"\begin{tabular}{l ccc " + " ".join("c" * n for n in n_levels) + "}", r"\toprule",
-             r"& \multicolumn{3}{c}{Overall} & " + " & ".join(rf"\multicolumn{{{b - a + 1}}}{{c}}{{F1 by {lab.lower()}}}"
+             r"\begin{tabular}{l " + "c" * n_overall + " " + " ".join("c" * n for n in n_levels) + "}", r"\toprule",
+             rf"& \multicolumn{{{n_overall}}}{{c}}{{Overall}} & " + " & ".join(rf"\multicolumn{{{b - a + 1}}}{{c}}{{F1 by {lab.lower()}}}"
                                                               for lab, a, b in spans) + r"\\",
-             r"\cmidrule(lr){2-4}" + "".join(rf"\cmidrule(lr){{{a}-{b}}}" for _, a, b in spans),
+             rf"\cmidrule(lr){{2-{1 + n_overall}}}" + "".join(rf"\cmidrule(lr){{{a}-{b}}}" for _, a, b in spans),
              " & ".join(header) + r"\\", r"\midrule"]
     for v in variants:
         overall = factors[(factors.factor == "Overall") & (factors.variant == v)].iloc[0]
         cells = [f"{overall[f'{m}_mean']:.2f}" for m in PRF]
+        if with_size:
+            cells.append(f"{overall['size_normalised_mean']:.0f}")
         for label, levels, _ in groups:
             part = factors[(factors.factor == label) & (factors.variant == v)].set_index("level")
             cells += [f"{part.loc[level, 'pred_f1_mean']:.2f}" for level in levels]
         lines.append(VARIANTS[v] + " & " + " & ".join(cells) + r"\\")
+        if v == "activation_conditions_mpdeclare":  # line between the baselines and our variants
+            lines.append(r"\midrule")
     lines += [r"\bottomrule", r"\end{tabular}", r"\end{table}"]
     return "\n".join(lines) + "\n"
 
