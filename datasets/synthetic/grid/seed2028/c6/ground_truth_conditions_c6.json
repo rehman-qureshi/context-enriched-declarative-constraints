@@ -61,14 +61,14 @@
       "rules": {
         "I1a": [
           {
-            "attribute": "case:RiskLevel",
+            "attribute": "RiskLevel",
             "operator": "==",
             "value": "high"
           }
         ],
         "I1b": [
           {
-            "attribute": "case:RiskLevel",
+            "attribute": "RiskLevel",
             "operator": "==",
             "value": "medium"
           },

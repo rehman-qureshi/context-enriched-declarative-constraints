@@ -2,12 +2,18 @@
 
 The grid varies three difficulty factors:
 - complexity: number of distinct predicates in the planted activation condition of each constraint (2, 4, 6)
-- distractors: number of attributes that play no role in any planted condition (0, 3, 6)
+- distractors: number of attributes that play no role in any planted condition (0, 3, 6); they are sampled
+  independently of the attributes of the planted conditions, so they correlate with the outcome only by chance
 - noise: share of traces per constraint whose outcome is flipped at random (0, 5, 10, 20 %)
 
 For each complexity level, one noise-free base log of 1000 traces is generated. The distractor and noise
 variants are derived from it, so that the logs of one complexity level differ only in the varied factor.
 Noise is nested (the 5 % noisy traces are also noisy at 10 % and 20 %).
+
+Attributes: all attributes are case attributes (one value per trace, written as case:<name> on every
+event), except RiskLevel, an event attribute of Conduct Risk Assessment (written as RiskLevel on that
+event only). The activation conditions of C2 depend on it, so that the approach has to use the attribute
+values of the activating event.
 
 Constraints (both AlternateResponse):
   C1: Receive Goods -> Add Tariff (followed by Receive Payment)
@@ -41,6 +47,8 @@ NOISE_LEVELS = (0, 5, 10, 20)
 
 RD, RG, AT, RP, CRA, IG, REL = ("Receive Declaration", "Receive Goods", "Add Tariff",
     "Receive Payment", "Conduct Risk Assessment", "Inspect Goods", "Release Goods")
+# Event attributes: {attribute: activity that records it}; all other attributes are case attributes
+EVENT_ATTRIBUTES = {"RiskLevel": CRA}
 EXCISE = ["alcohol", "tobacco", "perfume", "wine", "cigarettes"]
 TEXTILE = ["t-shirt", "jacket", "scarf"]
 ELECTRONICS = ["presenter", "printer", "calculator", "headset", "smartphone", "laptop"]
@@ -95,8 +103,8 @@ RULE_ATTRIBUTES = {2: ["ItemValue", "Origin", "RiskLevel"],
                    4: ["ItemName", "ItemType", "ItemValue", "Origin", "RiskLevel"],
                    6: ["ItemName", "ItemType", "ItemValue", "Origin", "RiskLevel",
                        "PreferenceClaimed", "ImporterType", "AEOCertified"]}
-DISTRACTORS = {0: [], 3: ["Destination", "CustomsBroker", "GrossWeightKg"],
-               6: ["Destination", "CustomsBroker", "GrossWeightKg", "ConsigneeRegion", "DeclarationWeekday", "ShippingCost"]}
+DISTRACTORS = {0: [], 3: ["Destination", "CustomsBroker", "QueueTimeMinutes"],
+               6: ["Destination", "CustomsBroker", "QueueTimeMinutes", "ConsigneeRegion", "DeclarationWeekday", "BrokerFeeEUR"]}
 
 # Planted activation conditions: {constraint: {rule: [(attribute, operator, value), ...]}}
 NON_EU = ("Origin", "==", "Non-EU")
@@ -327,6 +335,14 @@ def insert_between(events, after, before, act, rng):
     distinct_times(events)
 
 
+def add_numeric_distractors(cases, rng):
+    """Numeric distractors, sampled independently of all other attributes (own random stream, so that
+    all other values of the logs do not depend on them)."""
+    for c in cases:
+        c["QueueTimeMinutes"] = int(round(rng.gammavariate(2, 20))) + 1   # waiting time before processing
+        c["BrokerFeeEUR"] = round(rng.uniform(15, 60), 2)                  # fee charged for the declaration
+
+
 def noise_order(cases, rng):
     """Random order of the satisfied and violated traces per constraint; level p flips the first p % / 2 of each."""
     order = {}
@@ -409,11 +425,13 @@ def write_log(cases, attributes, path):
     with open(path, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["concept:name", "time:timestamp", "org:resource", "org:role", "case:concept:name"]
-                   + ["case:" + a for a in attributes])
+                   + [a if a in EVENT_ATTRIBUTES else "case:" + a for a in attributes])
         for c in sorted(cases, key=lambda c: c["DeclarationID"]):
             for a, t, res in c["_events"]:
                 ts = t.replace(tzinfo=tz).astimezone(dt.timezone.utc).strftime("%Y-%m-%d %H:%M:%S+00:00")
-                w.writerow([a, ts, res, ROLES[a][0], c["DeclarationID"]] + [c[x] for x in attributes])
+                # An event attribute is recorded only on its event; case attributes on every event
+                w.writerow([a, ts, res, ROLES[a][0], c["DeclarationID"]]
+                           + [("" if x in EVENT_ATTRIBUTES and EVENT_ATTRIBUTES[x] != a else c[x]) for x in attributes])
 
 
 def planted_json(level):
@@ -422,7 +440,7 @@ def planted_json(level):
                           "a rule holds if all of its predicates hold.",
            "constraints": {}}
     for cid, rules in PLANTED[level].items():
-        out["constraints"][cid] = {"rules": {r: [{"attribute": "case:" + a, "operator": o, "value": v} for a, o, v in preds]
+        out["constraints"][cid] = {"rules": {r: [{"attribute": a if a in EVENT_ATTRIBUTES else "case:" + a, "operator": o, "value": v} for a, o, v in preds]
                                              for r, preds in rules.items()}}
     return out
 
@@ -454,6 +472,7 @@ def generate(out, seed, verbose=True):
         os.makedirs(folder, exist_ok=True)
         base = generate_base(level, rng)
         add_events(base, level, rng)
+        add_numeric_distractors(base, stream(args.seed, "distractors", level))
         order = noise_order(base, stream(args.seed, "noise-order", level))
         noisy = {}
         for percent in NOISE_LEVELS:

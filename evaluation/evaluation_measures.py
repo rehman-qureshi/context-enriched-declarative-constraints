@@ -186,15 +186,16 @@ class EventLog:
         self.df = df
         groups = df.groupby(CASE, sort=False)
         self.traces = groups[ACTIVITY].agg(tuple)
-        # First non-null value of each attribute per case
-        self.case_attributes = groups.first().drop(columns=ACTIVITY)
+        # Attribute values of the first event of each case (as in check_conformance.py)
+        self.case_attributes = df.drop_duplicates(subset=[CASE]).set_index(CASE).drop(columns=ACTIVITY)
 
     def attributes(self, activation_events=None):
         """Return one row of attributes per base case.
 
         The values of the first activating event (or of the first event of the case) are used.
-        Values missing there are filled with the first non-null value of the case. For example,
-        in BPIC17 only O_Create Offer carries MonthlyCost.
+        Values missing there are filled with those of the first event of the case, as in the
+        approach (check_conformance.py). Values recorded only on later events are not used,
+        since they may reveal the outcome (e.g., an attribute of the target event).
         """
         rows = self.df
         if activation_events is not None:

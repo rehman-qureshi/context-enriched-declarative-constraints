@@ -51,7 +51,7 @@
       "rules": {
         "I1": [
           {
-            "attribute": "case:RiskLevel",
+            "attribute": "RiskLevel",
             "operator": "in",
             "value": [
               "high",
