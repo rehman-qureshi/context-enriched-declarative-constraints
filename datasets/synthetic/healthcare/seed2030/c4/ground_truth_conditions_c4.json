@@ -1,0 +1,83 @@
+{
+  "description": "Planted activation conditions of the synthetic healthcare logs with complexity 4 (distinct predicates per constraint). A constraint is activated if at least one rule holds; a rule holds if all of its predicates hold.",
+  "constraints": {
+    "C1": {
+      "rules": {
+        "S1": [
+          {
+            "attribute": "InfectionSuspected",
+            "operator": "==",
+            "value": "yes"
+          },
+          {
+            "attribute": "TriageCategory",
+            "operator": "in",
+            "value": [
+              "red",
+              "orange"
+            ]
+          }
+        ],
+        "S2": [
+          {
+            "attribute": "InfectionSuspected",
+            "operator": "==",
+            "value": "yes"
+          },
+          {
+            "attribute": "case:Age",
+            "operator": ">",
+            "value": 70
+          }
+        ],
+        "S3": [
+          {
+            "attribute": "case:Immunocompromised",
+            "operator": "==",
+            "value": "yes"
+          },
+          {
+            "attribute": "InfectionSuspected",
+            "operator": "==",
+            "value": "yes"
+          }
+        ]
+      }
+    },
+    "C2": {
+      "rules": {
+        "P1": [
+          {
+            "attribute": "Urgency",
+            "operator": "==",
+            "value": "elective"
+          }
+        ],
+        "P2": [
+          {
+            "attribute": "Urgency",
+            "operator": "==",
+            "value": "urgent"
+          },
+          {
+            "attribute": "case:DecisionCapacity",
+            "operator": "==",
+            "value": "yes"
+          }
+        ],
+        "P3": [
+          {
+            "attribute": "Urgency",
+            "operator": "==",
+            "value": "urgent"
+          },
+          {
+            "attribute": "case:GuardianPresent",
+            "operator": "==",
+            "value": "yes"
+          }
+        ]
+      }
+    }
+  }
+}

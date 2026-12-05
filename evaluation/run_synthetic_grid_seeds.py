@@ -13,7 +13,8 @@ Outputs in <results>/:
   grid_factors_seeds.csv / tab_grid_factors_seeds.tex   P/R/F1 overall and per factor level
 
 Usage: python evaluation/run_synthetic_grid_seeds.py [--seeds 2026 2027 2028 2029 2030]
-       [--grid-root datasets/synthetic/grid] [--results output/grid] [--skip-generation] [--summarize-only]
+       [--domain customs|healthcare|finance] [--grid-root datasets/synthetic/<grid or domain>]
+       [--results output/<grid or domain>] [--skip-generation] [--summarize-only]
 """
 import argparse
 import os
@@ -24,6 +25,7 @@ import pandas as pd
 PROJECT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(PROJECT_DIR, "evaluation"))
 from generate_synthetic_grid import generate
+import generate_synthetic_domains
 from run_synthetic_grid import run_grid
 import evaluation_measures as em
 
@@ -187,12 +189,17 @@ def factor_table(factors, seeds):
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--seeds", nargs="+", type=int, default=[2026, 2027, 2028, 2029, 2030])
-    parser.add_argument("--grid-root", default=os.path.join(PROJECT_DIR, "datasets", "synthetic", "grid"))
-    parser.add_argument("--results", default=os.path.join(PROJECT_DIR, "output", "grid"))
+    parser.add_argument("--domain", default="customs", choices=["customs"] + sorted(generate_synthetic_domains.DOMAINS),
+                        help="customs: generate_synthetic_grid.py; healthcare, finance: generate_synthetic_domains.py")
+    parser.add_argument("--grid-root", help="default: datasets/synthetic/grid (customs) or datasets/synthetic/<domain>")
+    parser.add_argument("--results", help="default: output/grid (customs) or output/<domain>")
     parser.add_argument("--skip-generation", action="store_true", help="use logs generated before")
     parser.add_argument("--summarize-only", action="store_true",
                         help="only redo tables and figure from <results>/grid_results_seeds.csv")
     args = parser.parse_args()
+    folder = "grid" if args.domain == "customs" else args.domain
+    args.grid_root = args.grid_root or os.path.join(PROJECT_DIR, "datasets", "synthetic", folder)
+    args.results = args.results or os.path.join(PROJECT_DIR, "output", folder)
     results_dir = os.path.abspath(args.results)
     os.makedirs(results_dir, exist_ok=True)
     if args.summarize_only:
@@ -204,7 +211,10 @@ def main():
     for seed in args.seeds:
         grid = os.path.join(args.grid_root, f"seed{seed}")
         if not args.skip_generation:
-            generate(grid, seed, verbose=False)
+            if args.domain == "customs":
+                generate(grid, seed, verbose=False)
+            else:
+                generate_synthetic_domains.generate(args.domain, grid, seed, verbose=False)
             print(f"seed {seed}: logs generated in {grid}")
         table = run_grid(grid, os.path.join(results_dir, f"seed{seed}"), prefix=f"seed {seed}: ")
         table.insert(0, "seed", seed)

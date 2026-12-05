@@ -1,0 +1,34 @@
+{
+  "constraints": [
+    {
+      "id": "C1",
+      "template": "AlternateResponse",
+      "type": "Binary",
+      "source": [
+        "Initiate Payment"
+      ],
+      "target": [
+        "Second Approval"
+      ]
+    },
+    {
+      "id": "C2",
+      "template": "AlternatePrecedence",
+      "type": "Binary",
+      "source": [
+        "Compliance Check"
+      ],
+      "target": [
+        "Release Payment"
+      ]
+    }
+  ],
+  "irrelevant_columns": [
+    "concept:name",
+    "time:timestamp",
+    "org:resource",
+    "org:role",
+    "case:concept:name"
+  ],
+  "discrete_numeric_columns": []
+}

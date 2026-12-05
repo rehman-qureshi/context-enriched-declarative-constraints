@@ -1,0 +1,37 @@
+{
+  "description": "Planted activation conditions of the synthetic finance logs with complexity 2 (distinct predicates per constraint). A constraint is activated if at least one rule holds; a rule holds if all of its predicates hold.",
+  "constraints": {
+    "C1": {
+      "rules": {
+        "F1": [
+          {
+            "attribute": "case:Amount",
+            "operator": ">",
+            "value": 10000
+          },
+          {
+            "attribute": "NewBeneficiary",
+            "operator": "==",
+            "value": "yes"
+          }
+        ]
+      }
+    },
+    "C2": {
+      "rules": {
+        "A1": [
+          {
+            "attribute": "case:CountryRisk",
+            "operator": "==",
+            "value": "high"
+          },
+          {
+            "attribute": "case:BeneficiaryType",
+            "operator": "==",
+            "value": "individual"
+          }
+        ]
+      }
+    }
+  }
+}

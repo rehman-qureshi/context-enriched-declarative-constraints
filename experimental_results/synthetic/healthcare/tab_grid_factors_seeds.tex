@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering
+\caption{Predicate-level precision (P), recall (R), and F1 on the synthetic logs, overall and F1 per level of each factor (means over both constraints, all other factor levels, and 5 seeds; standard deviation over seeds $\leq$ 0.06). F1 is averaged per run. Size: normalised size of the activation conditions (see Section~5.3).}
+\label{tab:synthetic-results}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{l cccc ccc cccc ccc}
+\toprule
+& \multicolumn{4}{c}{Overall} & \multicolumn{3}{c}{F1 by distractors} & \multicolumn{4}{c}{F1 by noise (\%)} & \multicolumn{3}{c}{F1 by predicates}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-8}\cmidrule(lr){9-12}\cmidrule(lr){13-15}
+Variant & P & R & F1 & Size & 0 & 3 & 6 & 0 & 5 & 10 & 20 & 2 & 4 & 6\\
+\midrule
+Baseline (unpruned) & 0.42 & 1.00 & 0.49 & 286 & 0.63 & 0.43 & 0.41 & 1.00 & 0.39 & 0.32 & 0.27 & 0.55 & 0.41 & 0.52\\
+Baseline (pruned) & 0.92 & 0.99 & 0.95 & 25 & 0.97 & 0.92 & 0.94 & 1.00 & 0.97 & 0.95 & 0.86 & 0.95 & 0.92 & 0.96\\
+\midrule
+Ours w/o reduction & 0.52 & 1.00 & 0.63 & 115 & 0.80 & 0.56 & 0.52 & 0.98 & 0.53 & 0.50 & 0.48 & 0.61 & 0.58 & 0.68\\
+Ours w/ reduction & 0.97 & 0.89 & 0.92 & 32 & 0.92 & 0.92 & 0.92 & 0.95 & 0.92 & 0.91 & 0.89 & 1.00 & 0.86 & 0.89\\
+\bottomrule
+\end{tabular}
+\end{table}

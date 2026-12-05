@@ -454,7 +454,11 @@ def select_attributes(contributions, attribute_selection=None):
     return kept, explained
 #---------------------------------------------
 def balance_cases(df, interactive):
-    """Return all violated cases and at most as many satisfied cases, or None if a class is empty."""
+    """Return an equal number of satisfied and violated cases, or None if a class is empty.
+
+    The larger class is reduced to the size of the smaller one: usually the satisfied cases are sampled
+    (as the support of most constraints is high); if violated cases are the majority, they are sampled.
+    """
     df_violated = df[df["Outcome"] == "Violated"]
     df_satisfied = df[df["Outcome"] == "Satisfied"]
     n = len(df_violated)
@@ -490,6 +494,11 @@ def balance_cases(df, interactive):
             df_satisfied = df_satisfied.head(n)
         else:
             df_satisfied = df_satisfied.tail(n)
+
+    elif n > len(df_satisfied):
+        # Violated cases are the majority: sample as many of them as there are satisfied cases
+        print("Violated cases are the majority, so we sample an equal number of 'Violated' cases to match the number of 'Satisfied' cases.")
+        df_violated = df_violated.sample(n=len(df_satisfied), random_state=42)
 
     prepared_df = pd.concat([df_violated, df_satisfied])
     print("Dataframe shape after balancing:", prepared_df.shape)

@@ -1,0 +1,37 @@
+variant,reference,measure,better,equal,worse,runs
+Ours w/ reduction,Ours w/o reduction,pred_precision,276,84,0,360
+Ours w/ reduction,Ours w/o reduction,pred_recall,4,293,63,360
+Ours w/ reduction,Ours w/o reduction,pred_f1,265,81,14,360
+Ours w/ reduction,Ours w/o reduction,gt_precision,246,96,18,360
+Ours w/ reduction,Ours w/o reduction,gt_recall,159,168,33,360
+Ours w/ reduction,Ours w/o reduction,gt_f1,247,95,18,360
+Ours w/ reduction,Ours w/o reduction,size,269,82,9,360
+Ours w/ reduction,Ours w/o reduction,size_tree,269,82,9,360
+Ours w/ reduction,Ours w/o reduction,size_normalised,265,90,5,360
+Ours w/ reduction,Baseline (pruned),pred_precision,120,186,54,360
+Ours w/ reduction,Baseline (pruned),pred_recall,36,254,70,360
+Ours w/ reduction,Baseline (pruned),pred_f1,123,143,94,360
+Ours w/ reduction,Baseline (pruned),gt_precision,42,140,178,360
+Ours w/ reduction,Baseline (pruned),gt_recall,29,253,78,360
+Ours w/ reduction,Baseline (pruned),gt_f1,57,128,175,360
+Ours w/ reduction,Baseline (pruned),size,52,91,217,360
+Ours w/ reduction,Baseline (pruned),size_tree,45,76,239,360
+Ours w/ reduction,Baseline (pruned),size_normalised,86,114,160,360
+Ours w/ reduction,Baseline (unpruned),pred_precision,291,69,0,360
+Ours w/ reduction,Baseline (unpruned),pred_recall,16,262,82,360
+Ours w/ reduction,Baseline (unpruned),pred_f1,288,66,6,360
+Ours w/ reduction,Baseline (unpruned),gt_precision,246,69,45,360
+Ours w/ reduction,Baseline (unpruned),gt_recall,273,78,9,360
+Ours w/ reduction,Baseline (unpruned),gt_f1,260,69,31,360
+Ours w/ reduction,Baseline (unpruned),size,282,51,27,360
+Ours w/ reduction,Baseline (unpruned),size_tree,279,42,39,360
+Ours w/ reduction,Baseline (unpruned),size_normalised,291,57,12,360
+Ours w/o reduction,Baseline (pruned),pred_precision,24,77,259,360
+Ours w/o reduction,Baseline (pruned),pred_recall,49,289,22,360
+Ours w/o reduction,Baseline (pruned),pred_f1,27,80,253,360
+Ours w/o reduction,Baseline (pruned),gt_precision,8,82,270,360
+Ours w/o reduction,Baseline (pruned),gt_recall,25,163,172,360
+Ours w/o reduction,Baseline (pruned),gt_f1,10,81,269,360
+Ours w/o reduction,Baseline (pruned),size,11,57,292,360
+Ours w/o reduction,Baseline (pruned),size_tree,8,45,307,360
+Ours w/o reduction,Baseline (pruned),size_normalised,17,67,276,360

@@ -92,7 +92,9 @@ def main():
 
 def run_grid(grid, results, complexity=None, distractors=None, noise=None, prefix="", baseline=True):
     """Run all logs of a grid folder; return the evaluation rows as a DataFrame."""
-    constraints_path = os.path.join(grid, "constraints_taxation_grid.json")
+    constraints_path = os.path.join(grid, "constraints_taxation_grid.json")   # customs logs
+    if not os.path.exists(constraints_path):
+        constraints_path = os.path.join(grid, "constraints_grid.json")         # generate_synthetic_domains.py
     results_dir = os.path.abspath(results)
 
     all_rows = []

@@ -1,0 +1,34 @@
+{
+  "constraints": [
+    {
+      "id": "C1",
+      "template": "AlternateResponse",
+      "type": "Binary",
+      "source": [
+        "Triage"
+      ],
+      "target": [
+        "Administer Antibiotics"
+      ]
+    },
+    {
+      "id": "C2",
+      "template": "AlternatePrecedence",
+      "type": "Binary",
+      "source": [
+        "Obtain Consent"
+      ],
+      "target": [
+        "Surgery"
+      ]
+    }
+  ],
+  "irrelevant_columns": [
+    "concept:name",
+    "time:timestamp",
+    "org:resource",
+    "org:role",
+    "case:concept:name"
+  ],
+  "discrete_numeric_columns": []
+}

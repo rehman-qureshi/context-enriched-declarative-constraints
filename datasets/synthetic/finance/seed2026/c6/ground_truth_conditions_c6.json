@@ -1,0 +1,107 @@
+{
+  "description": "Planted activation conditions of the synthetic finance logs with complexity 6 (distinct predicates per constraint). A constraint is activated if at least one rule holds; a rule holds if all of its predicates hold.",
+  "constraints": {
+    "C1": {
+      "rules": {
+        "F1": [
+          {
+            "attribute": "case:Amount",
+            "operator": ">",
+            "value": 10000
+          },
+          {
+            "attribute": "NewBeneficiary",
+            "operator": "==",
+            "value": "yes"
+          }
+        ],
+        "F2": [
+          {
+            "attribute": "case:PaymentType",
+            "operator": "==",
+            "value": "refund"
+          },
+          {
+            "attribute": "NewBeneficiary",
+            "operator": "==",
+            "value": "yes"
+          },
+          {
+            "attribute": "case:Channel",
+            "operator": "==",
+            "value": "manual"
+          }
+        ],
+        "F3": [
+          {
+            "attribute": "case:Amount",
+            "operator": ">",
+            "value": 10000
+          },
+          {
+            "attribute": "case:InitiatorRole",
+            "operator": "==",
+            "value": "clerk"
+          },
+          {
+            "attribute": "case:Currency",
+            "operator": "==",
+            "value": "foreign"
+          }
+        ]
+      }
+    },
+    "C2": {
+      "rules": {
+        "A1": [
+          {
+            "attribute": "case:CountryRisk",
+            "operator": "==",
+            "value": "high"
+          },
+          {
+            "attribute": "case:BeneficiaryType",
+            "operator": "==",
+            "value": "individual"
+          }
+        ],
+        "A2": [
+          {
+            "attribute": "ScreeningHit",
+            "operator": "==",
+            "value": "yes"
+          }
+        ],
+        "A3": [
+          {
+            "attribute": "case:CountryRisk",
+            "operator": "==",
+            "value": "medium"
+          },
+          {
+            "attribute": "case:BeneficiaryType",
+            "operator": "==",
+            "value": "individual"
+          },
+          {
+            "attribute": "case:FirstPaymentToCountry",
+            "operator": "==",
+            "value": "yes"
+          }
+        ],
+        "A4": [
+          {
+            "attribute": "case:CountryRisk",
+            "operator": "==",
+            "value": "high"
+          },
+          {
+            "attribute": "case:PaymentType",
+            "operator": "==",
+            "value": "refund"
+          }
+        ]
+      }
+    }
+  }
+}
