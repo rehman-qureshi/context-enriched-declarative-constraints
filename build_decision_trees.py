@@ -267,7 +267,13 @@ def format_path_as_condition(path):
 
         return " AND ".join(conditions) if conditions else "root"
 #------------------------------
-def build_decision_trees_function(constraint_id,prepared_df,discrete_numeric_columns):
+# Default stopping rule of the decision trees. It can be changed with "decision_tree" in the constraints JSON file.
+#   max_depth:   maximum depth of the tree; as each attribute is tested at most once on a path, a learned
+#                condition has at most max_depth predicates
+#   min_samples: a node with fewer traces is not split further
+DEFAULT_DECISION_TREE = {"max_depth": 6, "min_samples": 10}
+#------------------------------
+def build_decision_trees_function(constraint_id,prepared_df,discrete_numeric_columns,decision_tree=None):
     
     print("Building decision trees based on event logs and constraints...")
     # Placeholder for decision tree building logic
@@ -278,7 +284,8 @@ def build_decision_trees_function(constraint_id,prepared_df,discrete_numeric_col
     print("Root Entropy H(S):", round(entropy(labels), 4))
     # Build Decision Tree
     print("\nBuilding Decision Tree, please wait...")
-    root = Node(prepared_df,attributes, max_depth=6, min_samples=10)  # Adjust parameters as needed
+    settings = {**DEFAULT_DECISION_TREE, **(decision_tree or {})}
+    root = Node(prepared_df, attributes, max_depth=int(settings["max_depth"]), min_samples=int(settings["min_samples"]))
 
     print("\nDecision Tree Structure:")
     root.print_tree()

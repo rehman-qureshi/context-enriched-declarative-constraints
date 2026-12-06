@@ -612,7 +612,8 @@ def generate(domain_name, out, seed, verbose=True):
         "constraints": [{"id": con["id"], "template": con["template"], "type": "Binary",
                          "source": [con["source"]], "target": [con["target"]]} for con in domain.CONSTRAINTS],
         "irrelevant_columns": [ACT, TIME, RES, ROLE, CASE],
-        "discrete_numeric_columns": []}
+        "discrete_numeric_columns": [],
+        "decision_tree": {"max_depth": 6, "min_samples": 10}}
     with open(os.path.join(out, "constraints_grid.json"), "w", encoding="utf-8") as f:
         json.dump(constraints, f, indent=2)
     stats = {}

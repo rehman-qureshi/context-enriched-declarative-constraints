@@ -6,7 +6,7 @@ from datetime import datetime
 import pandas as pd
 from collections import defaultdict
 from find_shapley_values import conditional_shapley_with_binning
-from build_decision_trees import build_decision_trees_function
+from build_decision_trees import build_decision_trees_function, DEFAULT_DECISION_TREE
 from drop_irrelevant_attributes import drop_irrelevant_columns_hardcoded
 import numpy as np
 #---------------------------------------------
@@ -504,7 +504,8 @@ def balance_cases(df, interactive):
     print("Dataframe shape after balancing:", prepared_df.shape)
     return prepared_df
 #---------------------------------------------
-def analyze_constraint(event_logs, traces, constraint, irrelevant_columns, discrete_numeric_columns, integrated, attribute_selection=None):
+def analyze_constraint(event_logs, traces, constraint, irrelevant_columns, discrete_numeric_columns, integrated, attribute_selection=None,
+                       decision_tree=None):
     """Analyze one constraint.
 
     Returns a dictionary with the support, Shapley contributions, activation conditions, kept
@@ -563,7 +564,7 @@ def analyze_constraint(event_logs, traces, constraint, irrelevant_columns, discr
 
     prepared_df = balance_cases(df, interactive=not integrated)
     if prepared_df is not None:
-        result["activation_conditions"] = build_decision_trees_function(constraint['id'], prepared_df, discrete_numeric_columns)
+        result["activation_conditions"] = build_decision_trees_function(constraint['id'], prepared_df, discrete_numeric_columns, decision_tree)
         kept = result["kept_attributes"]
         if kept:
             features = [c for c in prepared_df.columns if c != "Outcome"]
@@ -574,7 +575,7 @@ def analyze_constraint(event_logs, traces, constraint, irrelevant_columns, discr
                 # Same balanced cases, restricted to the kept attributes (the outcome stays the last column)
                 reduced_df = prepared_df[[c for c in features if c in kept] + ["Outcome"]]
                 result["reduced_activation_conditions"] = build_decision_trees_function(
-                    f"{constraint['id']}-reduced", reduced_df, discrete_numeric_columns)
+                    f"{constraint['id']}-reduced", reduced_df, discrete_numeric_columns, decision_tree)
         if not integrated:
             print_activation_conditions(constraint['id'], result["activation_conditions"])
             if kept is not None:
@@ -604,7 +605,7 @@ def format_constraint(constraint):
     return f"{constraint['template']}({{{', '.join(constraint['activity'])}}})"
 #---------------------------------------------
 def report_integrated_results(constraints, conformance_results, irrelevant_columns=None,
-                              discrete_numeric_columns=None, attribute_selection=None, log_name=None):
+                              discrete_numeric_columns=None, attribute_selection=None, log_name=None, decision_tree=None):
     """Print the results, ranked from the lowest to the highest support, and export them as CSV.
 
     The activation conditions are also exported as a constraints JSON file that can be passed to
@@ -660,6 +661,7 @@ def report_integrated_results(constraints, conformance_results, irrelevant_colum
         writer.writerow([f'Note: Only constraints with Support less than {SUPPORT_THRESHOLD} are included in this report.'])
         settings = {**DEFAULT_ATTRIBUTE_SELECTION, **(attribute_selection or {})}
         writer.writerow([f'Attribute selection for the reduced activation conditions: {settings}'])
+        writer.writerow([f'Decision trees: {({**DEFAULT_DECISION_TREE, **(decision_tree or {})})}'])
     print(f"Integrated analysis experience is exported as {filename}.")
 
     # Constraints with their activation conditions, in the format of the input constraints file
@@ -681,10 +683,12 @@ def report_integrated_results(constraints, conformance_results, irrelevant_colum
             "irrelevant_columns": irrelevant_columns or [],
             "discrete_numeric_columns": discrete_numeric_columns or [],
             "attribute_selection": {**DEFAULT_ATTRIBUTE_SELECTION, **(attribute_selection or {})},
+            "decision_tree": {**DEFAULT_DECISION_TREE, **(decision_tree or {})},
         }, file, indent=2, ensure_ascii=False)
     print(f"Activation conditions are exported as {json_name} (input for evaluation/evaluation_measures.py).")
 #--------------------------------------------
-def check_conformance_function(event_logs, constraints, selected_option, irrelevant_columns,discrete_numeric_columns, attribute_selection=None, log_name=None):
+def check_conformance_function(event_logs, constraints, selected_option, irrelevant_columns,discrete_numeric_columns, attribute_selection=None, log_name=None,
+                               decision_tree=None):
 
     # Selected_option is either '1' for a particular constraint analysis or '2' for integrated analysis of all constraints
     if selected_option not in ('1', '2'):
@@ -699,7 +703,7 @@ def check_conformance_function(event_logs, constraints, selected_option, irrelev
         constraint = constraints
         print(f"Analyzing constraint: {constraint['id']} - {constraint['template']}")
         analyze_constraint(event_logs, traces, constraint, irrelevant_columns, discrete_numeric_columns, integrated=False,
-                           attribute_selection=attribute_selection)
+                           attribute_selection=attribute_selection, decision_tree=decision_tree)
         return
 
     print("\nIntegrated analysis experience on the most promising constraints is started.")
@@ -708,9 +712,9 @@ def check_conformance_function(event_logs, constraints, selected_option, irrelev
     for constraint in constraints:
         print(f"\nStarting analysis for constraint: {constraint['id']} - {constraint['template']}")
         result = analyze_constraint(event_logs, traces, constraint, irrelevant_columns, discrete_numeric_columns, integrated=True,
-                                    attribute_selection=attribute_selection)
+                                    attribute_selection=attribute_selection, decision_tree=decision_tree)
         if result is not None:
             conformance_results[constraint["id"]] = result
     print("\nIntegrated analysis experience of most promising constraints is completed.")
     report_integrated_results(constraints, conformance_results, irrelevant_columns, discrete_numeric_columns,
-                              attribute_selection, log_name)
+                              attribute_selection, log_name, decision_tree)

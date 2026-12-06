@@ -42,9 +42,9 @@ def run_cell(log_path, constraints_path, ground_truth, ground_truth_conditions, 
     os.chdir(cell_dir)  # check_conformance.py writes to ./output
     try:
         with contextlib.redirect_stdout(io.StringIO()):
-            logs, constraints, irrelevant, discrete, selection = load_data_function(log_path, constraints_path)
+            logs, constraints, irrelevant, discrete, selection, tree = load_data_function(log_path, constraints_path)
             name = os.path.splitext(os.path.basename(log_path))[0]
-            check_conformance_function(logs, constraints, "2", irrelevant, discrete, selection, name)
+            check_conformance_function(logs, constraints, "2", irrelevant, discrete, selection, name, tree)
         conditions_path = sorted(glob.glob(os.path.join("output", f"conditions_{name}_*.json")))[-1]
         if baseline:  # adds the conditions of the data-aware discovery baseline as a further variant
             with contextlib.redirect_stdout(io.StringIO()):

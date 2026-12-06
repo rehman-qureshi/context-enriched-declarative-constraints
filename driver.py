@@ -21,7 +21,7 @@ if __name__ == "__main__":
     declarative_constraints_path = sys.argv[2]
 
 
-    event_logs, declarative_constraints, irrelevant_columns, discrete_numeric_columns, attribute_selection = load_data_function(events_logs_path, declarative_constraints_path)
+    event_logs, declarative_constraints, irrelevant_columns, discrete_numeric_columns, attribute_selection, decision_tree = load_data_function(events_logs_path, declarative_constraints_path)
     # Name of the event log, used in the names of the exported files
     log_name = os.path.splitext(os.path.basename(events_logs_path))[0]
 
@@ -45,13 +45,13 @@ if __name__ == "__main__":
             if any(constraint['id'] == selected_constraint for constraint in declarative_constraints):
                 print(f"You selected constraint ID: {selected_constraint}")
                 # Perform analysis based on the selected constraint
-                check_conformance_function(event_logs, next(constraint for constraint in declarative_constraints if constraint['id'] == selected_constraint),selected_option,irrelevant_columns,discrete_numeric_columns,attribute_selection,log_name)
+                check_conformance_function(event_logs, next(constraint for constraint in declarative_constraints if constraint['id'] == selected_constraint),selected_option,irrelevant_columns,discrete_numeric_columns,attribute_selection,log_name,decision_tree)
             else:
                 print("Invalid constraint ID. Please try again.")            
 
         elif selected_option == '2':
             # Perform integrated analysis based on the most promising constraints
-            check_conformance_function(event_logs,declarative_constraints,selected_option,irrelevant_columns,discrete_numeric_columns,attribute_selection,log_name)
+            check_conformance_function(event_logs,declarative_constraints,selected_option,irrelevant_columns,discrete_numeric_columns,attribute_selection,log_name,decision_tree)
         elif selected_option == '3':
             print("Exiting the program.")
             break

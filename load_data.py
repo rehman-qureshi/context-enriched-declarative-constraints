@@ -42,13 +42,14 @@ def load_declarative_constraints(file_path):
     with open(file_path, 'r') as file:
         data = json.load(file)
     # Optional rule to select the attributes for the reduced activation conditions (see check_conformance.py)
+    # and optional stopping rule of the decision trees (see build_decision_trees.py)
     return (data["constraints"], data.get("irrelevant_columns", []), data.get("discrete_numeric_columns", []),
-            data.get("attribute_selection"))
+            data.get("attribute_selection"), data.get("decision_tree"))
 #-------------------------------------------
 def load_data_function(events_logs_path, declarative_constraints_path):
    
     event_logs = load_events_logs(events_logs_path)
-    declarative_constraints, irrelevant_columns, discrete_numeric_columns, attribute_selection = load_declarative_constraints(declarative_constraints_path)
+    declarative_constraints, irrelevant_columns, discrete_numeric_columns, attribute_selection, decision_tree = load_declarative_constraints(declarative_constraints_path)
 
-    return event_logs, declarative_constraints, irrelevant_columns, discrete_numeric_columns, attribute_selection
+    return event_logs, declarative_constraints, irrelevant_columns, discrete_numeric_columns, attribute_selection, decision_tree
 #--------------------------------------------

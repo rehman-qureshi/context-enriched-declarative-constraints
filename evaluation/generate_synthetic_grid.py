@@ -462,7 +462,8 @@ def generate(out, seed, verbose=True):
             {"id": "C1", "template": "AlternateResponse", "type": "Binary", "source": [RG], "target": [AT]},
             {"id": "C2", "template": "AlternateResponse", "type": "Binary", "source": [CRA], "target": [IG]}],
         "irrelevant_columns": ["concept:name", "time:timestamp", "org:resource", "org:role", "case:concept:name"],
-        "discrete_numeric_columns": []}
+        "discrete_numeric_columns": [],
+        "decision_tree": {"max_depth": 6, "min_samples": 10}}
     with open(os.path.join(args.out, "constraints_taxation_grid.json"), "w", encoding="utf-8") as f:
         json.dump(constraints, f, indent=2)
 

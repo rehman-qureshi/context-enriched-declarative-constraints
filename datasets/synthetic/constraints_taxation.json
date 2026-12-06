@@ -24,6 +24,7 @@
 ],
   "discrete_numeric_columns": [
     
-  ]
+  ],
+  "decision_tree": {"max_depth": 6, "min_samples": 10}
 
 }
