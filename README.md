@@ -40,11 +40,16 @@ datasets/
 ```
 
 `constraints_*.json` holds the input specification (constraints, irrelevant attributes, and
-attribute-selection settings); `constraints_conditions_*.json` holds the constraints with the
-learned activation conditions, as exported by the approach. The optional key `decision_tree` sets
-the stopping rule of the decision trees, e.g. `"decision_tree": {"max_depth": 6, "min_samples": 10}`
-(the defaults, used for all results in `experimental_results/`): a tree stops at depth `max_depth`,
-and a node with fewer than `min_samples` traces is not split.
+settings); `constraints_conditions_*.json` holds the constraints with the learned activation
+conditions, as exported by the approach. Two optional keys set the parameters of the approach; the
+defaults below are used for all results in `experimental_results/`:
+
+- `"decision_tree": {"max_depth": 6, "min_samples": 10}`: a tree stops at depth `max_depth`, and a
+  node with fewer than `min_samples` traces is not split.
+- `"attribute_selection": {"method": "relative", "threshold": 5.0, "min_explained": 2.0}`: attributes
+  with a Shapley contribution below `threshold` % of the highest contribution are dropped; if all
+  attributes together explain less than `min_explained` % of the outcome entropy, no context of
+  applicability is found (see `check_conformance.py` for the other methods).
 
 ## Installation
 
