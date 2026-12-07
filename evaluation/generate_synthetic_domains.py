@@ -106,7 +106,7 @@ class Healthcare:
     case_prefix = "ED"
     REG, TRI, DRAW, LAB, XRAY, ECG, PHYS, VITAL, ABX, IVF, CONS, SURG, POSTOP, WARD, ICU, HOME = (
         "Register Patient", "Triage", "Draw Blood", "Receive Lab Results", "X-Ray", "ECG", "Physician Assessment",
-        "Measure Vital Signs", "Administer Antibiotics", "Administer IV Fluids", "Obtain Consent", "Surgery",
+        "Measure Vital Signs", "Administer Antibiotics", "Administer IV Fluids", "Obtain Consent", "Perform Surgery",
         "Post-operative Monitoring", "Admit to Ward", "Admit to ICU", "Discharge Home")
     ROLES = {REG: ("Registration Clerk", 4), TRI: ("Triage Nurse", 5), DRAW: ("Nurse", 8), LAB: ("Laboratory", 1),
              XRAY: ("Radiographer", 3), ECG: ("Nurse", 8), PHYS: ("ED Physician", 6), VITAL: ("Nurse", 8),
@@ -227,7 +227,7 @@ class Finance:
     RPR, REGR, VAL, REQC, CORR, MATCH, INIT, BUDG, TAX, FX, APPR2, COMP, SCHED, REL, REJ, REMIT, BANK, POST, RECON, CLOSE = (
         "Receive Payment Request", "Register Request", "Validate Vendor Data", "Request Correction",
         "Correct Vendor Data", "Match Purchase Order", "Initiate Payment", "Check Budget", "Check Tax Code",
-        "Convert Currency", "Second Approval", "Compliance Check", "Schedule Payment", "Release Payment",
+        "Convert Currency", "Give Second Approval", "Check Compliance", "Schedule Payment", "Release Payment",
         "Reject Payment", "Send Remittance Advice", "Receive Bank Confirmation", "Post to Ledger",
         "Reconcile Account", "Close Request")
     ROLES = {RPR: ("Accounts Payable", 6), REGR: ("Accounts Payable", 6), VAL: ("Master Data", 3),

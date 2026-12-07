@@ -8,7 +8,7 @@
         "Initiate Payment"
       ],
       "target": [
-        "Second Approval"
+        "Give Second Approval"
       ]
     },
     {
@@ -16,7 +16,7 @@
       "template": "AlternatePrecedence",
       "type": "Binary",
       "source": [
-        "Compliance Check"
+        "Check Compliance"
       ],
       "target": [
         "Release Payment"
