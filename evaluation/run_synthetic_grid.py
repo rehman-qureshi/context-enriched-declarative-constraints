@@ -29,6 +29,7 @@ from load_data import load_data_function
 from check_conformance import check_conformance_function
 import evaluation_measures as em
 import baseline_mpdeclare
+import baseline_leno
 import normalised_size
 
 LOG_PATTERN = re.compile(r"event_log_c(?P<c>\d+)_d(?P<d>\d+)_n(?P<n>\d+)\.csv$")
@@ -49,6 +50,12 @@ def run_cell(log_path, constraints_path, ground_truth, ground_truth_conditions, 
         if baseline:  # adds the conditions of the data-aware discovery baseline as a further variant
             with contextlib.redirect_stdout(io.StringIO()):
                 baseline_mpdeclare.add_baseline(log_path, conditions_path, irrelevant=irrelevant)
+            # BL_leno (Leno et al. 2020) only if the jar is given (LENO_JAR); LENO_AR_AS_RESPONSE=1 passes
+            # alternate response as response if no case has the activation twice (see baseline_leno.py)
+            if os.environ.get("LENO_JAR"):
+                with contextlib.redirect_stdout(io.StringIO()):
+                    baseline_leno.add_baseline(log_path, conditions_path, irrelevant=irrelevant,
+                                               ar_as_response=os.environ.get("LENO_AR_AS_RESPONSE") == "1")
         args = SimpleNamespace(constraint=None, matching="pipeline", save_traces=False, output_dir="output")
         with contextlib.redirect_stdout(io.StringIO()):
             rows = em.evaluate_dataset(name, log_path, conditions_path, args, ground_truth, ground_truth_conditions)

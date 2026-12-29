@@ -29,10 +29,11 @@ import generate_synthetic_domains
 from run_synthetic_grid import run_grid
 import evaluation_measures as em
 
-VARIANTS = {"activation_conditions_mpdeclare_unpruned": "Baseline (unpruned)",
+VARIANTS = {"activation_conditions_leno": "Baseline Leno et al.",
+            "activation_conditions_mpdeclare_unpruned": "Baseline (unpruned)",
             "activation_conditions_mpdeclare": "Baseline (pruned)",
             "activation_conditions": "Ours w/o reduction", "activation_conditions_reduced": "Ours w/ reduction"}
-SHORT = {"activation_conditions_mpdeclare_unpruned": "B-unpr.", "activation_conditions_mpdeclare": "B-pr.",
+SHORT = {"activation_conditions_leno": "B-leno", "activation_conditions_mpdeclare_unpruned": "B-unpr.", "activation_conditions_mpdeclare": "B-pr.",
          "activation_conditions": "w/o red.", "activation_conditions_reduced": "w/ red."}
 MEASURES = ["pred_f1", "pred_precision", "pred_recall", "size", "size_tree", "size_normalised", "reduction", "support"]
 
@@ -57,7 +58,8 @@ def plot(results, path):
     import matplotlib.pyplot as plt
     plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 8, "axes.edgecolor": "#9c9c9c",
                          "axes.linewidth": 0.6, "xtick.color": "#555", "ytick.color": "#555", "axes.labelcolor": "#333"})
-    style = {"activation_conditions_mpdeclare_unpruned": ("#b5b5b5", "v", ":"),
+    style = {"activation_conditions_leno": ("#8a5cc7", "D", "-."),
+             "activation_conditions_mpdeclare_unpruned": ("#b5b5b5", "v", ":"),
              "activation_conditions_mpdeclare": ("#6e6e6e", "^", "--"),
              "activation_conditions": ("#f47230", "s", "-"),
              "activation_conditions_reduced": ("#257de0", "o", "-")}
@@ -65,7 +67,8 @@ def plot(results, path):
     per_seed = rows.groupby(["seed", "variant", "complexity", "noise"])["pred_f1"].mean().reset_index()
     stats = per_seed.groupby(["variant", "complexity", "noise"])["pred_f1"].agg(["mean", "std"]).reset_index()
     variants = [v for v in VARIANTS if v in set(stats.variant)]
-    offsets = dict(zip(variants, [-0.6, -0.2, 0.2, 0.6][:len(variants)]))
+    width = 1.6 / max(len(variants), 1)  # spread the variants around each noise level
+    offsets = {v: (i - (len(variants) - 1) / 2) * width for i, v in enumerate(variants)}
     levels = sorted(stats["complexity"].unique())
     fig, axes = plt.subplots(1, len(levels), figsize=(7.2, 2.6), sharey=True)
     for ax, k in zip(axes, levels):
