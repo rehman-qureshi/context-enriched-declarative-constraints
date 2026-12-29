@@ -10,7 +10,7 @@ tables and figure with BL_leno.
 Requires LENO_JAR (or --jar). The run can be resumed: finished cells are kept in <out>/leno_rows.csv.
 
 Usage: python evaluation/add_leno_to_grid.py --domain finance [--seeds 2026 ...] [--ar-as-response]
-       [--results experimental_results/synthetic/finance] [--out experimental_results/synthetic_leno/finance]
+       [--results experimental_results/synthetic/finance] [--out experimental_results/synthetic_baselines/finance]
 """
 import argparse
 import contextlib
@@ -85,7 +85,7 @@ def main():
     parser.add_argument("--domain", required=True, choices=["customs", "healthcare", "finance"])
     parser.add_argument("--seeds", nargs="+", type=int, default=[2026, 2027, 2028, 2029, 2030])
     parser.add_argument("--results", help="default: experimental_results/synthetic/<domain>")
-    parser.add_argument("--out", help="default: experimental_results/synthetic_leno/<domain>")
+    parser.add_argument("--out", help="default: experimental_results/synthetic_baselines/<domain>")
     parser.add_argument("--grid-root", help="default: datasets/synthetic/<grid or domain>")
     parser.add_argument("--jar")
     parser.add_argument("--ar-as-response", action="store_true")
@@ -93,7 +93,7 @@ def main():
     args = parser.parse_args()
     folder = "grid" if args.domain == "customs" else args.domain
     results = args.results or os.path.join(PROJECT_DIR, "experimental_results", "synthetic", args.domain)
-    out = args.out or os.path.join(PROJECT_DIR, "experimental_results", "synthetic_leno", args.domain)
+    out = args.out or os.path.join(PROJECT_DIR, "experimental_results", "synthetic_baselines", args.domain)
     grid_root = args.grid_root or os.path.join(PROJECT_DIR, "datasets", "synthetic", folder)
     os.makedirs(out, exist_ok=True)
     rows_path = os.path.join(out, "leno_rows.csv")
@@ -119,11 +119,9 @@ def main():
             frame.to_csv(rows_path, mode="a", header=not os.path.exists(rows_path), index=False)
             print(f"seed {seed} {cell}: " + "; ".join(f"{r['constraint']} F1={r.get('pred_f1')} "
                                                     f"({r['leno_status']})" for r in rows), flush=True)
-    leno = pd.read_csv(rows_path)
-    original = pd.read_csv(os.path.join(results, "grid_results_seeds.csv"))
-    original = original[original["variant"] != baseline_leno.KEY]
-    combined = pd.concat([original, leno[[c for c in original.columns if c in leno.columns]]], ignore_index=True)
-    combined.to_csv(os.path.join(out, "grid_results_seeds.csv"), index=False)
+    # existing rows plus all *_rows.csv in out (leno_rows.csv, and bls_rows.csv of add_bls_to_grid.py)
+    from add_bls_to_grid import combine
+    combine(results, out)
     print(f"Written to {out}: run_synthetic_grid_seeds.py --summarize-only --domain {args.domain} --results {out}")
 
 

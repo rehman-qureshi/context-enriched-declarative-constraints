@@ -82,6 +82,10 @@ paths longer than 260 characters cannot be opened unless long paths are enabled.
 | [evaluation/run_level_comparisons.py](evaluation/run_level_comparisons.py) | Counts the runs in which one variant is better, equal, or worse than another (per measure) |
 | [evaluation/baseline_mpdeclare.py](evaluation/baseline_mpdeclare.py) | Data-aware discovery baseline (Maggi et al. 2013), pruned and unpruned |
 | [evaluation/normalised_size.py](evaluation/normalised_size.py) | Size of conditions in a notation-independent (normalised) form |
+| [evaluation/baseline_leno.py](evaluation/baseline_leno.py) | Baseline BL_leno: activation conditions learned with the tool of Leno et al. (2020) (jar not included) |
+| [evaluation/add_leno_to_grid.py](evaluation/add_leno_to_grid.py) | Adds BL_leno to finished Experiment 1 results without rerunning the approach or BL_maggi |
+| [evaluation/add_bls_to_grid.py](evaluation/add_bls_to_grid.py) | Adds BL+S (unpruned BL_maggi on the attributes kept by Steps 3 and 4) to finished Experiment 1 results |
+| [tests/test_baseline_leno.py](tests/test_baseline_leno.py) | Tests of the BL_leno wrapper (rule mapping; end-to-end run if the jar is given) |
 | [experimental_results/](experimental_results) | Results reported in the paper |
 
 ## Running the approach
@@ -160,6 +164,74 @@ which writes `grid_run_comparisons_seeds.csv` next to the input.
 
    and the same for BPIC17.
 
+**Baseline BL+S (BL_maggi on the attributes kept by Steps 3 and 4)**
+
+BL+S isolates the attribute selection: it uses the unpruned learner of BL_maggi, restricted to the
+`kept_attributes` of each constraint. Add it to the results of Experiment 1 (no jar needed):
+
+```bash
+python evaluation/add_bls_to_grid.py --domain customs --out experimental_results/synthetic_baselines/customs
+python evaluation/run_synthetic_grid_seeds.py --summarize-only --domain customs --results experimental_results/synthetic_baselines/customs
+```
+
+and the same for `healthcare` and `finance`. The tables then contain all baselines, as
+`grid_results_seeds.csv` is rebuilt from the original rows and all `*_rows.csv` in the output folder
+(`leno_rows.csv`, `bls_rows.csv`). For a conditions file of a real-life log (about as long as BL_maggi):
+
+```bash
+python evaluation/baseline_mpdeclare.py datasets/BPIC19/event_log_BPIC19.csv datasets/BPIC19/constraints_conditions_BPIC19.json --shapley --no-expansion --out experimental_results/BPIC19_bls/constraints_conditions_BPIC19_bls.json
+```
+
+A full rerun of Experiment 1 (`run_synthetic_grid_seeds.py`) includes BL+S.
+
+**Baseline BL_leno (Leno et al. 2020)**
+
+The tool is not part of this repository (it has no licence). Clone it once, outside the repository,
+and point `LENO_JAR` to its prebuilt jar (Java 11 or newer):
+
+```bash
+git clone https://github.com/volodymyrLeno/DeclareRulesDataEnhancer.git
+```
+
+```powershell
+# Windows PowerShell, in every new window
+$env:LENO_JAR = "<path>\DeclareRulesDataEnhancer\out\artifacts\DeclareRulesDataEnhancer_jar\DeclareRulesDataEnhancer.jar"
+# only if Python finds another Java than the shell: $env:LENO_JAVA = "<path>\java.exe"
+```
+
+(On Linux or macOS: `export LENO_JAR=...`.) Check the setup (8 tests):
+
+```bash
+python -m unittest tests/test_baseline_leno.py
+```
+
+Experiment 1 (Table 4): add BL_leno to the results in `experimental_results/synthetic/` and redo the
+tables and figure. AlternateResponse is passed to the tool as Response (`--ar-as-response`), which has
+the same fulfilments and violations when no case contains the activation twice; the tool stops after
+120 s per constraint and log.
+
+```bash
+python evaluation/add_leno_to_grid.py --domain customs --ar-as-response --timeout 120 --out experimental_results/synthetic_baselines/customs
+python evaluation/run_synthetic_grid_seeds.py --summarize-only --domain customs --results experimental_results/synthetic_baselines/customs
+```
+
+and the same for `healthcare` and `finance`. The script resumes from `leno_rows.csv` in the output
+folder; use a new `--out` folder to compute everything again. It also writes the BL_leno conditions
+next to each conditions file (`leno_conditions_*.json`). The tool initialises its clustering randomly,
+so single grid cells may differ slightly between runs; the means in Table 4 stay the same at two decimals.
+
+Experiment 2 (BPIC19 C4, the only BPIC19 constraint with a condition that the tool supports):
+
+```bash
+python evaluation/baseline_leno.py datasets/BPIC19/event_log_BPIC19.csv experimental_results/BPIC19_leno/conditions_BPIC19_C4.json --out experimental_results/BPIC19_leno/conditions_BPIC19_C4_leno.json
+```
+
+The result is stored in `activation_conditions_leno`, `leno_raw` (rules of the tool), and `leno_info`
+(status, settings, run time) of each constraint.
+
+To include BL_leno in a full rerun of Experiment 1, set `LENO_JAR` and `LENO_AR_AS_RESPONSE=1` before
+running `run_synthetic_grid_seeds.py`.
+
 ## Results
 
 `experimental_results/` contains the results reported in the paper:
@@ -169,6 +241,8 @@ which writes `grid_run_comparisons_seeds.csv` next to the input.
 | `synthetic/customs/`, `synthetic/healthcare/`, `synthetic/finance/` | Experiment 1, one folder per dataset: all runs (`grid_results_seeds.csv`), run-level comparisons (`grid_run_comparisons_seeds.csv`), summaries, tables, figure, and per-log outputs (`seed<seed>/`) |
 | `synthetic/clean-customs/`, `synthetic/5-percent-noise-customs/` | Single synthetic customs logs: conditions, decision trees, evaluation |
 | `BPIC19/`, `BPIC17/` | Experiment 2: conditions and decision trees of the approach (`conditions_*.json`, `*.pdf`), evaluation of the approach (`evaluation_pipeline_*.csv`), evaluation including the baseline (`evaluation_baseline_*.csv`, `evaluation_pipeline_BPIC17_mpdeclare_tree.csv`), and normalised sizes (`sizes_normalised_*.csv`) |
+| `synthetic_baselines/<domain>/` | Experiment 1 with the added baselines BL_leno and BL+S: all runs, their rows (`leno_rows.csv`, `bls_rows.csv`), summaries, tables (Table 4), and figure |
+| `BPIC19_leno/` | Experiment 2: BL_leno on BPIC19 C4 |
 
 ## License
 

@@ -33,7 +33,9 @@ reimplementation makes the following choices, which are independent of the appro
   so the size of the conditions can be reported in the same form for all logs (see condition_size).
 
 Usage (standalone): python evaluation/baseline_mpdeclare.py <event_log> <constraints.json> [--out file.json]
-                    [--no-expansion]
+                    [--no-expansion] [--shapley]
+With --shapley, the input must be a conditions file of the approach, and BL+S is added: the unpruned tree
+learned only on the attributes kept by Steps 3 and 4 (key "activation_conditions_mpdeclare_shapley").
 The output is the constraints file with the keys "activation_conditions_mpdeclare" (pruned) and
 "activation_conditions_mpdeclare_unpruned" per constraint, which evaluation_measures.py evaluates as variants.
 """
@@ -57,6 +59,7 @@ import evaluation_measures as em
 
 KEY = "activation_conditions_mpdeclare"                    # pruned tree
 KEY_UNPRUNED = "activation_conditions_mpdeclare_unpruned"  # unpruned tree
+KEY_SHAPLEY = "activation_conditions_mpdeclare_shapley"    # unpruned tree on the attributes kept by Steps 3 and 4
 MIN_PER_ATTRIBUTE = 10    # samples per class and attribute (Maggi et al. 2013)
 MIN_SAMPLES_LEAF = 2      # default minimum number of instances per leaf of J48
 FOLDS = 5
@@ -255,15 +258,56 @@ def add_baseline(log_path, constraints_path, out_path=None, irrelevant=None, mat
     return out_path
 
 
+def add_shapley_baseline(log_path, conditions_path, out_path=None, irrelevant=None, matching="pipeline",
+                         verbose=True, expand=True):
+    """Add BL+S to a conditions file of the approach: the unpruned baseline learned only on the attributes
+    that Steps 3 and 4 kept for the constraint (kept_attributes). The learner is the same as for BL_maggi,
+    so comparing both isolates the attribute selection. Constraints without kept_attributes (not analysed)
+    are skipped; if no attribute was kept, there is no condition (status "no attribute kept")."""
+    with open(em.long_path(conditions_path), encoding="utf-8") as file:
+        data = json.load(file)
+    irrelevant = set(irrelevant if irrelevant is not None else data.get("irrelevant_columns", []))
+    log = em.EventLog(load_full_log(log_path))
+    columns = set(log.df.columns)
+    base = KEY_SHAPLEY.replace("activation_conditions_", "")
+    for constraint in data["constraints"]:
+        templates = em.UNARY_TEMPLATES if constraint["type"] == "Unary" else em.BINARY_TEMPLATES
+        kept = constraint.get("kept_attributes")
+        if constraint["template"] not in templates or kept is None:
+            continue
+        started = time.time()
+        if not kept:
+            rules, info, tree_rules = [], {"status": "no attribute kept"}, []
+        else:
+            restricted = irrelevant | (columns - set(kept))
+            rules, info, tree_rules = discover(log, constraint, restricted, matching, False, expand)
+        info.update(seconds=round(time.time() - started, 1), kept_attributes=list(kept))
+        constraint[KEY_SHAPLEY], constraint[base + "_tree_form"], constraint[base + "_info"] = rules, tree_rules, info
+        if verbose:
+            print(f"{constraint['id']} (Shapley attributes): {len(rules)} rules; {info}", flush=True)
+    out_path = out_path or conditions_path
+    with open(em.long_path(out_path), "w", encoding="utf-8") as file:
+        json.dump(data, file, indent=2)
+    return out_path
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("log")
     parser.add_argument("constraints")
     parser.add_argument("--out", help="output file (default: <constraints>_mpdeclare.json)")
     parser.add_argument("--matching", default="pipeline")
+    parser.add_argument("--shapley", action="store_true",
+                        help="add BL+S (unpruned tree on the kept_attributes of a conditions file) instead")
     parser.add_argument("--no-expansion", action="store_true",
                         help="keep attr != v exclusions instead of one rule per categorical value")
     args = parser.parse_args()
+    if args.shapley:
+        out = args.out or os.path.splitext(args.constraints)[0] + "_mpdeclare_shapley.json"
+        written = add_shapley_baseline(args.log, args.constraints, out, matching=args.matching,
+                                       expand=not args.no_expansion)
+        print(f"Written to {written}")
+        return
     out = args.out or os.path.splitext(args.constraints)[0] + "_mpdeclare.json"
     print(f"Written to {add_baseline(args.log, args.constraints, out, matching=args.matching, expand=not args.no_expansion)}")
 

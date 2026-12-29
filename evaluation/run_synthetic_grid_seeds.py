@@ -29,11 +29,14 @@ import generate_synthetic_domains
 from run_synthetic_grid import run_grid
 import evaluation_measures as em
 
-VARIANTS = {"activation_conditions_leno": "Baseline Leno et al.",
-            "activation_conditions_mpdeclare_unpruned": "Baseline (unpruned)",
+# order of the paper: BL_maggi, BL^P_maggi, BL_leno, BL+S, then our variants
+VARIANTS = {"activation_conditions_mpdeclare_unpruned": "Baseline (unpruned)",
             "activation_conditions_mpdeclare": "Baseline (pruned)",
+            "activation_conditions_leno": "Baseline Leno et al.",
+            "activation_conditions_mpdeclare_shapley": "Baseline (Shapley attributes)",
             "activation_conditions": "Ours w/o reduction", "activation_conditions_reduced": "Ours w/ reduction"}
 SHORT = {"activation_conditions_leno": "B-leno", "activation_conditions_mpdeclare_unpruned": "B-unpr.", "activation_conditions_mpdeclare": "B-pr.",
+         "activation_conditions_mpdeclare_shapley": "B+S",
          "activation_conditions": "w/o red.", "activation_conditions_reduced": "w/ red."}
 MEASURES = ["pred_f1", "pred_precision", "pred_recall", "size", "size_tree", "size_normalised", "reduction", "support"]
 
@@ -60,6 +63,7 @@ def plot(results, path):
                          "axes.linewidth": 0.6, "xtick.color": "#555", "ytick.color": "#555", "axes.labelcolor": "#333"})
     style = {"activation_conditions_leno": ("#8a5cc7", "D", "-."),
              "activation_conditions_mpdeclare_unpruned": ("#b5b5b5", "v", ":"),
+             "activation_conditions_mpdeclare_shapley": ("#2a9d8f", "P", "--"),
              "activation_conditions_mpdeclare": ("#6e6e6e", "^", "--"),
              "activation_conditions": ("#f47230", "s", "-"),
              "activation_conditions_reduced": ("#257de0", "o", "-")}
@@ -184,7 +188,8 @@ def factor_table(factors, seeds):
             part = factors[(factors.factor == label) & (factors.variant == v)].set_index("level")
             cells += [f"{part.loc[level, 'pred_f1_mean']:.2f}" for level in levels]
         lines.append(VARIANTS[v] + " & " + " & ".join(cells) + r"\\")
-        if v == "activation_conditions_mpdeclare":  # line between the baselines and our variants
+        if v == [w for w in variants if w not in ("activation_conditions", "activation_conditions_reduced")][-1]:
+            # line between the baselines and our variants
             lines.append(r"\midrule")
     lines += [r"\bottomrule", r"\end{tabular}", r"\end{table}"]
     return "\n".join(lines) + "\n"

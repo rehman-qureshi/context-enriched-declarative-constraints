@@ -33,7 +33,8 @@ sys.path.insert(0, os.path.join(PROJECT_DIR, "evaluation"))
 import evaluation_measures as em
 
 TREE_FORM = {"activation_conditions_mpdeclare": "mpdeclare_tree_form",
-             "activation_conditions_mpdeclare_unpruned": "mpdeclare_unpruned_tree_form"}
+             "activation_conditions_mpdeclare_unpruned": "mpdeclare_unpruned_tree_form",
+             "activation_conditions_mpdeclare_shapley": "mpdeclare_shapley_tree_form"}
 
 
 def text(value):

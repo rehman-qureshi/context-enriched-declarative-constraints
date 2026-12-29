@@ -50,6 +50,8 @@ def run_cell(log_path, constraints_path, ground_truth, ground_truth_conditions, 
         if baseline:  # adds the conditions of the data-aware discovery baseline as a further variant
             with contextlib.redirect_stdout(io.StringIO()):
                 baseline_mpdeclare.add_baseline(log_path, conditions_path, irrelevant=irrelevant)
+                # BL+S: the unpruned baseline on the attributes kept by Steps 3 and 4
+                baseline_mpdeclare.add_shapley_baseline(log_path, conditions_path, irrelevant=irrelevant)
             # BL_leno (Leno et al. 2020) only if the jar is given (LENO_JAR); LENO_AR_AS_RESPONSE=1 passes
             # alternate response as response if no case has the activation twice (see baseline_leno.py)
             if os.environ.get("LENO_JAR"):
