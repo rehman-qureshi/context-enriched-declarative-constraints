@@ -30,11 +30,12 @@ from run_synthetic_grid import run_grid
 import evaluation_measures as em
 
 # order of the paper: BL_maggi, BL^P_maggi, BL_leno, BL+S, then our variants
-VARIANTS = {"activation_conditions_mpdeclare_unpruned": "Baseline (unpruned)",
-            "activation_conditions_mpdeclare": "Baseline (pruned)",
-            "activation_conditions_leno": "Baseline Leno et al.",
-            "activation_conditions_mpdeclare_shapley": "Baseline (Shapley attributes)",
-            "activation_conditions": "Ours w/o reduction", "activation_conditions_reduced": "Ours w/ reduction"}
+# names as in the paper (math text: valid in LaTeX tables and in matplotlib labels)
+VARIANTS = {"activation_conditions_mpdeclare_unpruned": "$BL_{maggi}$",
+            "activation_conditions_mpdeclare": "$BL^P_{maggi}$",
+            "activation_conditions_leno": "$BL_{leno}$",
+            "activation_conditions_mpdeclare_shapley": "$BL_{+S}$",
+            "activation_conditions": "$Ours_{noRed}$", "activation_conditions_reduced": "$Ours$"}
 SHORT = {"activation_conditions_leno": "B-leno", "activation_conditions_mpdeclare_unpruned": "B-unpr.", "activation_conditions_mpdeclare": "B-pr.",
          "activation_conditions_mpdeclare_shapley": "B+S",
          "activation_conditions": "w/o red.", "activation_conditions_reduced": "w/ red."}
@@ -108,7 +109,7 @@ def latex_table(summary, seeds):
     lines = [r"\begin{table}[t]", r"\centering",
              rf"\caption{{Predicate-level F1 per configuration on the synthetic logs (mean of both constraints and "
              rf"{seeds} seeds; standard deviation over seeds $\leq$ {max_sd:.2f}). "
-             + "; ".join(f"{SHORT[v]}: {VARIANTS[v].lower()}" for v in variants) + ".}",
+             + "; ".join(f"{SHORT[v]}: {VARIANTS[v]}" for v in variants) + ".}",
              r"\label{tab:synthetic-grid}", r"\setlength{\tabcolsep}{3pt}",
              r"\begin{tabular}{rr " + " ".join("c" * n for _ in distractors) + "}", r"\toprule",
              "& & " + " & ".join(rf"\multicolumn{{{n}}}{{c}}{{{d} distractors}}" for d in distractors) + r"\\",
