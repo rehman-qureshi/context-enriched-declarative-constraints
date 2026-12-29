@@ -331,7 +331,8 @@ def build_binary_case_dataframe(df, constraint, activated, satisfying):
         if attr not in result.columns:
             result[attr] = None
 
-        # Priority: target_attributes > source_attributes > case_attributes
+        # Priority: case_attributes > source_attributes (_first) > target_attributes (_second):
+        # the case-level value is kept, and only missing values are filled, first from A, then from B
         if first_col in result.columns:
             #result[attr] = result[first_col].combine_first(result[attr])
             result[attr] = result[attr].fillna(result[first_col])

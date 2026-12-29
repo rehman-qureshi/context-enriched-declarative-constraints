@@ -18,9 +18,9 @@ If no "-" rule precedes a fulfilment rule and the default class is "-", this is 
 fulfilment rules' LHS. If every event is classified as fulfilment, the condition is unconditional:
 the variant is stored empty with status "no condition".
 
-Payload. Every event carries the attribute values of the case as the evaluation sees them
-(evaluation_measures.EventLog.attributes): the event's own value, else the first non-null value of
-the case. Categorical values still missing become "NA"; numeric attributes with missing values are
+Payload. Every event carries the attribute values as the evaluation and the other variants see them
+(evaluation_measures.EventLog.attributes): the event's own value, else the value of the first event of
+the case; values recorded later in the case are not used. Categorical values still missing become "NA"; numeric attributes with missing values are
 dropped (the tool cannot parse them). Commas and semicolons in values are replaced (the tool splits
 on them).
 
@@ -81,7 +81,9 @@ def export_log(df, irrelevant, path):
     df[TIMESTAMP] = pd.to_datetime(df[TIMESTAMP], utc=True, format="mixed")
     df = df.sort_values([em.CASE, TIMESTAMP], kind="stable")
     keep = [c for c in df.columns if c not in irrelevant and c not in (em.CASE, em.ACTIVITY, TIMESTAMP)]
-    first = df.groupby(em.CASE)[keep].transform("first")  # first non-null value per case
+    # values of the first event of each case (not the first non-null value, which may be recorded later)
+    first = df.drop_duplicates(subset=[em.CASE]).set_index(em.CASE)[keep].reindex(df[em.CASE])
+    first.index = df.index
     payload = df[keep].where(df[keep].notna(), first)
     names, numeric, dropped = {}, set(), []
     out = pd.DataFrame({"case": df[em.CASE].map(clean), "activity": df[em.ACTIVITY].map(clean),

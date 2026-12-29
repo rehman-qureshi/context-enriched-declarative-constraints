@@ -193,8 +193,8 @@ class EventLog:
         """Return one row of attributes per base case.
 
         The values of the first activating event (or of the first event of the case) are used.
-        Values missing there are filled with the first non-null value of the case. For example,
-        in BPIC17 only O_Create Offer carries MonthlyCost.
+        Values missing there are filled with the values of the first event of the case (case_attributes),
+        so values recorded only after the activation are not used.
         """
         rows = self.df
         if activation_events is not None:

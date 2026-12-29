@@ -73,7 +73,7 @@
           "pruning": true,
           "considerActivations": true
         },
-        "seconds": 6.41,
+        "seconds": 6.15,
         "dropped_columns": [],
         "constraint": "alternate precedence(Create Purchase Order Item,Change Price)"
       }
