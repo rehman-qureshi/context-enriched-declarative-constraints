@@ -1,0 +1,14 @@
+case,Amount,Item,Carrier,Outcome
+1,150,headset,DHL,Violated
+2,90,alcohol,DHL,Satisfied
+3,60,tobacco,DHL,Satisfied
+4,203,perfume,DHL,Satisfied
+5,80,calculator,DHL,Violated
+6,50,dustbin,DHL,Violated
+7,69,printer,DHL,Violated
+8,82,presenter,DHL,Violated
+9,165,chair,DHL,Satisfied
+10,79,table,UPS,Violated
+11,35,alcohol,UPS,Satisfied
+12,420,laptop,UPS,Satisfied
+13,40,book,FedEx,Satisfied

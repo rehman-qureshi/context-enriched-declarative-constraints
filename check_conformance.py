@@ -17,8 +17,8 @@ def has_alternate_precedence(events, A_list, B_list):
     - Every occurrence of an event in B_list must be preceded by at least an event in A_list.
     - Between two consecutive B events there must be at least one A event.
 
-    This implementation treats traces with no B events as not satisfying the constraint,
-    because this script classifies cases with first event but no second event as False.
+    Traces without B are not activated; returning False keeps them out of the satisfying cases,
+    which must be a subset of the activated ones.
     """
     last_relevant = None
     has_b = False
@@ -334,11 +334,9 @@ def build_binary_case_dataframe(df, constraint, activated, satisfying):
         # Priority: case_attributes > source_attributes (_first) > target_attributes (_second):
         # the case-level value is kept, and only missing values are filled, first from A, then from B
         if first_col in result.columns:
-            #result[attr] = result[first_col].combine_first(result[attr])
             result[attr] = result[attr].fillna(result[first_col])
 
         if second_col in result.columns:
-            #result[attr] = result[second_col].combine_first(result[attr])
             result[attr] = result[attr].fillna(result[second_col])
 
     # Remove temporary event-specific columns

@@ -344,7 +344,8 @@ def add_numeric_distractors(cases, rng):
 
 
 def noise_order(cases, rng):
-    """Random order of the satisfied and violated traces per constraint; level p flips the first p % / 2 of each."""
+    """Random order of the satisfied and violated traces per constraint; level p flips the first N * p / 200 of each
+    (p % of all traces)."""
     order = {}
     for cid in ("C1", "C2"):
         sat = [c["DeclarationID"] for c in cases if c[f"{cid}_clean"] == "Satisfied"]

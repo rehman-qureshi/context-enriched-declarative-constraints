@@ -2,7 +2,9 @@
 
 For every log <grid>/c<k>/event_log_c<k>_d<d>_n<nn>.csv (one seed), the integrated analysis of
 check_conformance.py is run (activation conditions with and without reduction), the conditions of the
-data-aware discovery baseline (baseline_mpdeclare.py) are added, and the exported conditions are evaluated with evaluation_measures.py against the planted conditions of complexity k.
+baselines are added (BL_maggi and BL^P_maggi of baseline_mpdeclare.py, BL+S, and BL_leno of baseline_leno.py
+if LENO_JAR is set), and the exported conditions are evaluated with evaluation_measures.py against the
+planted conditions of complexity k.
 The outputs of each run are written to <results>/c<k>_d<d>_n<nn>/output/, and all evaluation rows are
 collected in <results>/grid_results.csv.
 

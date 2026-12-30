@@ -20,10 +20,6 @@ def drop_irrelevant_columns_logically(df):
             print(f"Remove obivious identifiers ... {col}")
             columns_to_drop.append(col)
 
-        # Remove case-level metadata columns
-        #elif col.startswith("case:") and col != "case:concept:name":
-            #columns_to_drop.append(col)
-
         # Remove organizational/resource metadata
         elif col in {"User", "org:resource"}:
             print(f"Remove organizational/resource... {col}")

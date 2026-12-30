@@ -6,7 +6,7 @@ counts in how many runs the first variant is better, equal, or worse than the
 second one. Used for the run counts reported in Section 5.
 
 Usage:
-    python run_level_comparisons.py <grid_results_seeds.csv> [--out <csv>]
+    python evaluation/run_level_comparisons.py <grid_results_seeds.csv> [--out <csv>]
 """
 import argparse
 import os

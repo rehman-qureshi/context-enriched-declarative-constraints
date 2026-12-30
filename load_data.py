@@ -37,8 +37,8 @@ def load_events_logs(file_path):
 #-------------------------------------------
 def load_declarative_constraints(file_path):
 
-    # Read the declarative_constraints.json file and return the constraints as a list of strings
-    # Also return the irrelevant columns as a list of strings
+    # Return the constraints (list of dicts), the irrelevant and discrete numeric columns, and the
+    # optional attribute_selection and decision_tree settings
     with open(file_path, 'r') as file:
         data = json.load(file)
     # Optional rule to select the attributes for the reduced activation conditions (see check_conformance.py)

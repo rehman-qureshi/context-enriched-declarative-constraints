@@ -1,9 +1,4 @@
-# Use this file to build a complete decision tree
-
-# Decision Tree Entropy & Information Gain Computation
-# Generalized for datasets with n attributes and Satisfied/Violated outcome labels
-# Extended to build full decision tree with recursive branch node calculations
-# Added Graphviz visualization
+# Step 2: decision tree (ID3 with information gain) and extraction of the activation conditions
 
 import math
 import numpy as np
@@ -86,7 +81,7 @@ def integer_thresholds(lower, upper):
 class Node:
     _node_counter = 0  # Class variable for unique node IDs
     
-    def __init__(self, data, attributes, depth=0, max_depth=10, min_samples=5):
+    def __init__(self, data, attributes, depth=0, max_depth=6, min_samples=10):  # as DEFAULT_DECISION_TREE
         self.attribute = None
         self.threshold = None
         self.children = {}
@@ -123,7 +118,6 @@ class Node:
         best_subsets = None
 
         for attr in attributes:
-            #if data[attr].dtype == 'object':  # Categorical
             if not pd.api.types.is_numeric_dtype(data[attr]):  # Categorical (works for object and pandas 3 string dtype)
                 unique_vals = data[attr].unique()
                 subsets = [data[data[attr] == val][data.columns[-1]].tolist() for val in unique_vals]
@@ -136,10 +130,7 @@ class Node:
                     best_subsets = subsets
                     best_thresh = None
             else:  # Numeric
-                #sorted_vals = sorted(data[attr].unique()) # It creates parsing issue on Adrian's machine, so I will use the following instead
-                # Use pd.to_numeric to ensure numeric conversion and handle non-numeric values
-                #errors="coerce" will convert non-numeric values to NaN, which will be dropped in the next step
-                #dropna() will remove NaN values, ensuring that we only consider valid numeric values for threshold calculation
+                # Non-numeric values become NaN and are dropped
                 sorted_vals = sorted(
                    pd.to_numeric(data[attr], errors="coerce").dropna().unique()
                 )
@@ -227,12 +218,7 @@ class Node:
         for edge_label, child in self.children.items():   
             
             # Transform edge label to be more descriptive and visually appealing
-            safe_label = html.escape(str(edge_label))  # VERY IMPORTANT
-            # If the edge label is None or empty, we can assign a default value to avoid issues in Graphviz rendering
-            """if edge_label is None or str(edge_label).strip() == "":
-                safe_label = "unknown"
-            else:
-                safe_label = html.escape(str(edge_label))"""
+            safe_label = html.escape(str(edge_label))
 
             edge_label_transform = f'<<B>{safe_label}</B>>'  # note spaces
             dot.edge(str(self.node_id), str(child.node_id), label=edge_label_transform, fontsize="100")
@@ -240,8 +226,7 @@ class Node:
 #------------------------------
 def collect_satisfied_paths(node, path, results):
     if node.is_leaf:
-        # Check if the leaf node is labeled "Satisfied" and has more than 10 samples
-        #if node.label == "Satisfied" and node.samples>10:
+        # Every leaf labeled "Satisfied" gives one rule of the activation condition
         if node.label == "Satisfied":    
             results.append(list(path))
         return
@@ -253,7 +238,6 @@ def collect_satisfied_paths(node, path, results):
 def format_path_as_condition(path):
         conditions = []
         for attribute, edge_label in path:
-            #if attribute is None or attribute in ["Cumulative net worth (EUR)","case:Spend classification text","case:Spend area text"]:
             if attribute is None:
                 continue
 
@@ -310,7 +294,7 @@ def build_decision_trees_function(constraint_id,prepared_df,discrete_numeric_col
     dot.render(filepath, format="pdf", cleanup=True)
     print(f"Visualization saved as '{filepath}.pdf'")
     
-    # Extract the  each unique path from the root node to the leaf node where label is "Satisfied" and then return it as the activation condition
+    # Extract each unique path from the root node to the leaf node where label is "Satisfied" and then return it as the activation condition
     satisfied_paths = []
     collect_satisfied_paths(root, [], satisfied_paths)
 

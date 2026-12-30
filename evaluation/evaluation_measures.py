@@ -24,7 +24,7 @@ activation rules, over the base cases:
 
 The ground truth is a CSV file with the column case:concept:name and, per constraint, the column
 <constraint id>_rules_fired ("none" if the true rules do not activate the constraint), as in
-datasets/synthetic/ground_truth_taxation.csv. Unlike support, these measures are not affected by
+ground_truth_c<k>.csv of the synthetic logs. Unlike support, these measures are not affected by
 noise in the log: they show whether the learned conditions are the true ones.
 
 If the true activation rules are given as predicates (--ground-truth-conditions, used automatically
@@ -76,6 +76,7 @@ FULL = "activation_conditions"  # activation conditions before reduction
 DATASETS = {
     "BPIC19": ("BPIC19/event_log_BPIC19.csv", "BPIC19/constraints_conditions_BPIC19.json"),
     "BPIC17": ("BPIC17/event_log_BPIC17_offer.csv", "BPIC17/constraints_conditions_BPIC17_offer.json"),
+    # single taxation log of an earlier version (not used in the paper, not in the repository)
     "synthetic": ("synthetic/event_log_taxation.csv", "synthetic/constraints_conditions_taxation.json"),
     "synthetic_noise05": ("synthetic/event_log_taxation_noise05.csv", "synthetic/constraints_conditions_noise_taxation.json"),
 }

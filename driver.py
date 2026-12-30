@@ -2,7 +2,7 @@
 import os
 import sys
 from load_data import load_data_function 
-from check_conformance import check_conformance_function #   for synthetic dataset, i.e., taxation process
+from check_conformance import check_conformance_function
 import warnings
 
 # Ignore warnings related to rustxes when reading XES files

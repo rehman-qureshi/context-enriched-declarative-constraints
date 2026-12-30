@@ -53,6 +53,8 @@ Desktop.ini
 
 # keep experiment results, although csv/pdf/png are ignored above
 !experimental_results/**/*.csv
+# keep the data of the running example
+!examples/**/*.csv
 !experimental_results/**/*.pdf
 !experimental_results/**/*.png
 

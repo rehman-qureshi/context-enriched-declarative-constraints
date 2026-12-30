@@ -45,7 +45,8 @@ import evaluation_measures as em
 
 KEY = "activation_conditions_leno"
 TIMESTAMP = "time:timestamp"
-# Default configuration of the tool's README; Leno et al. (2020) report no single best setting for our use.
+# Configuration that performed best in Leno et al. (2020), Sect. 5.2/5.4: activation and target payloads
+# clustered, k = 2 (also the tool's README default).
 DEFAULT_SETTINGS = {"considerViolations": True, "k": 2, "minNodeSize": 0.05, "pruning": True,
                     "considerActivations": True}
 SUPPORTED = {"Response": "response", "ChainResponse": "chain response", "AlternateResponse": "alternate response",
